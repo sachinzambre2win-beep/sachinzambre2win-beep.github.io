@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sachin Zambre portfolio</title>
+<meta name="claude:search" content="A personal developer portfolio website for a backend .NET developer who specialises in manufacturing execution systems (MES). It opens with a metro-map style illustration of the skill stack, then covers MES expertise, PLC communication, skills, an experience timeline, education and contact details. A bold cobalt-blue hero with an animated transit-line map, white sections and amber, red and green accents, like a subway map or a modern resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#1f2933,#eceef1);--mute:light-dark(#52606d,#a7afb9);
+--line:light-dark(#e4e7eb,#262c35);--panel:light-dark(#f5f7fa,#161b22);
+--cob:light-dark(#1e3a8a,#122a9e);--tint:light-dark(#eef3ff,#121a2b);--sky:#9db8f2;--red:#1e3a8a;--blue:light-dark(#1e40af,#7fa6ff);--amber:#2f6fde;--green:#1e40af;--black:light-dark(#1f2933,#eceef1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:12px}
+h3{font-size:20px;line-height:1.25}
+p{margin:0 0 12px}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:62ch}
+.scroll{overflow-x:auto}
+
+/* nav as a line with stations */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px)}
+nav b{font-weight:800;white-space:nowrap}
+nav .scroll{flex:1;display:flex;justify-content:flex-end}
+nav ul{list-style:none;margin:0;padding:0;display:flex;position:relative}
+nav ul::before{content:"";position:absolute;left:14px;right:14px;top:50%;height:4px;margin-top:-2px;background:var(--amber);border-radius:2px}
+nav li{position:relative}
+nav a{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap;background:var(--bg);border-radius:22px;transition:color .2s}
+nav a::before{content:"";width:12px;height:12px;border-radius:50%;border:3px solid var(--amber);background:var(--bg);transition:background .2s,transform .2s}
+nav a:hover::before,nav a:focus-visible::before{background:var(--amber);transform:scale(1.25)}
+nav a:focus-visible{outline-color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--tint);color:var(--ink);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-12vw;top:-20vw;width:55vw;height:55vw;border-radius:50%;background:rgba(30,58,138,.05);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,48px);align-items:start}
+.hero .wrap>div:first-child{max-width:780px}
+@media(min-width:901px){.hero .xflow{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px;align-items:center}.hero .xinfo{margin-top:0}}
+.hero h1{font-size:clamp(44px,6.5vw,72px);letter-spacing:-.01em}
+.mono{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--amber);color:#1f2933;font-weight:800;font-size:22px;margin-bottom:18px}
+.hero .lede{color:var(--mute)}
+.hero .facts div{color:var(--mute)}
+.hero .facts strong{color:var(--ink)}
+.role{font-size:clamp(20px,2.4vw,26px);font-weight:600;margin:14px 0 16px}
+.role span{color:var(--blue)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 26px}
+.facts div{font-size:14px;color:var(--mute)}
+.facts strong{display:block;font-size:28px;color:var(--ink);font-weight:800;line-height:1.1}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue);transition:transform .2s,background .2s,color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--blue);color:#fff}
+.btn:not(.main):hover{background:var(--blue);color:#fff}
+.btn:focus-visible{outline-color:var(--amber)}
+.map svg{width:100%;height:auto;min-width:540px;display:block}
+.map text{font-family:Figtree,system-ui,sans-serif;font-size:13px;fill:#fff;font-weight:500}
+.map .ln{fill:none;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.8s cubic-bezier(.3,.7,.2,1) forwards}
+.map .ln:nth-of-type(2){animation-delay:.25s}.map .ln:nth-of-type(3){animation-delay:.5s}.map .ln:nth-of-type(4){animation-delay:.75s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.map .pulse{fill:none;stroke:var(--amber);stroke-width:3;transform-origin:300px 200px;transform-box:view-box;animation:pulse 2.4s ease-out 1.6s infinite;opacity:0}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.map g,.map .nm,.map .hub{animation:fade .6s ease-out 1.1s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.map .st{fill:var(--cob);stroke:#fff;stroke-width:3}
+.map .nm{font-weight:800;font-size:13.5px}
+.xp{background:color-mix(in srgb,var(--bg) 85%,transparent);border:1px solid color-mix(in srgb,var(--blue) 14%,var(--line));border-radius:32px;padding:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);}
+.xp-head,.xp-route{grid-column:1/-1;margin-bottom:0!important}
+.xp-row:last-child{grid-column:1/-1}
+@media(max-width:560px){.xp{grid-template-columns:minmax(0,1fr);padding:16px}}
+.xp-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;font-weight:600;color:var(--mute);line-height:1.3}
+.xp-head strong{display:block;font-size:28px;letter-spacing:-.02em;font-weight:800;color:var(--ink);line-height:1.15}
+.xp-head small{font-size:14px;color:var(--mute)}
+.xp-route{padding:14px 0 16px;border-top:1px solid var(--line)}
+.xp-route h3{font-size:17px;color:var(--ink)}
+.xp-route ol{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.xp-route ol::before{content:"";position:absolute;left:12.5%;right:12.5%;top:8px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--amber) 33.3% 66.6%,var(--green) 66.6%)}
+.xp-route li{position:relative;text-align:center;font-size:12.5px;line-height:1.3;color:var(--mute);padding:0 3px}
+.xp-route li::before{content:"";display:block;width:20px;height:20px;margin:0 auto 6px;border-radius:50%;background:var(--bg);border:4px solid var(--c);transition:transform .2s}
+.xp-route li:hover::before{transform:scale(1.2)}
+.xp-route li.now::before{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}
+.xp-route em{display:block;font-style:normal;font-weight:800;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.xp-route b{display:block;color:var(--ink);font-weight:700;font-size:13.5px}
+.xp-head .hubm{flex:none;display:grid;place-items:center;width:56px;height:56px;box-shadow:0 0 0 6px rgba(47,111,222,.25);border-radius:50%;background:var(--amber);color:#1f2933;font-weight:800;font-size:14px;border:4px solid var(--bg)}
+.xp-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 20%,var(--line));transition:transform .25s,border-color .25s,background .25s;animation:fade .6s ease-out both}
+.xp-row:nth-child(3){animation-delay:.1s}.xp-row:nth-child(4){animation-delay:.2s}.xp-row:nth-child(5){animation-delay:.3s}.xp-row:nth-child(6){animation-delay:.4s}.xp-row:nth-child(7){animation-delay:.5s}
+.xp-row>i{width:34px;height:34px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 20%,transparent);display:grid;place-items:center}
+.xp-row>i::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 30%,transparent)}
+.xp-row:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 70%,transparent);background:var(--bg)}
+.xp-row h3{min-height:34px}
+.xp-row h3{font-size:17px;color:var(--ink);display:flex;align-items:center;gap:8px}
+
+.xp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.xp-chips span{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 30%,transparent);background:color-mix(in srgb,var(--c) 10%,var(--bg));color:var(--ink)}
+.xp-chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.xp-row small{display:block;font-size:13px;color:var(--mute);padding-top:8px;margin-top:4px;border-top:1px solid var(--line)}
+.xp-row small b{color:var(--ink);font-weight:700}
+.cap{font-size:13px;color:var(--mute);margin-top:6px}
+/* data-flow graphic in the MES specialist card */
+.xflow{grid-column:1/-1;padding:16px 14px 12px;border-radius:22px;background:#fbfcff radial-gradient(rgba(30,58,138,.13) 1px,transparent 1.3px) 0 0/16px 16px;border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(30,58,138,.35)}
+.xflow svg{display:block;width:100%;height:auto}
+.xflow text{font-family:Figtree,system-ui,sans-serif;fill:#1f2933}
+.xflow .lbl{font-size:13px;font-weight:700}
+.xflow .sub{font-size:11px;font-weight:600;fill:#1e3a8a}
+.xflow .node{fill:#fff;stroke:#d5dcf7;stroke-width:1.5;filter:drop-shadow(0 4px 8px rgba(30,58,138,.1))}
+.xflow .me{fill:rgba(47,111,222,.16);stroke:var(--amber);stroke-width:2.5}
+.xflow .wire{stroke:#8fa2f0;stroke-width:2.5;stroke-linecap:round;fill:none}
+.xflow .wire.two{marker-start:url(#arr)}
+.xflow .wire{marker-end:url(#arr)}
+.xflow .pkt{fill:var(--amber);filter:drop-shadow(0 0 4px rgba(47,111,222,.9))}
+.xflow .bracket{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:4 4}
+.xflow .tag{font-size:11px;font-weight:800;fill:var(--amber)}
+.xflow .hot{cursor:pointer;outline:none;transition:opacity .25s}
+.xflow svg:hover .hot:not(:hover):not(.on),.xflow svg.sel .hot:not(.on){opacity:.45}
+
+.xflow .hot.on .node,.xflow .hot:hover .node{stroke:#1e3a8a;stroke-width:2.5}
+.xinfo{margin-top:10px;min-height:74px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.45}
+.xinfo b{display:block;color:#1e3a8a;font-size:15px;margin-bottom:2px}
+.xinfo .t{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.xinfo .t i{font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#eef3ff;color:#1e3a8a}
+@media(prefers-reduced-motion:reduce){.xflow .pkt{display:none}}
+/* light 3D for the MES specialist card */
+
+.xp{transform:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(30,58,138,.06),0 40px 80px -40px rgba(30,58,138,.38)}
+.xp-head,.xp-route{}
+.xp-row{}
+.xp-row:hover{ translateY(-3px);box-shadow:0 18px 30px -16px rgba(0,0,0,.5)}
+.xp-head .hubm{}
+@media(hover:none),(max-width:900px){.xp{transform:none}}
+@media(prefers-reduced-motion:reduce){.xp{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.map .ln{stroke-dashoffset:0}}
+
+/* about */
+.about{background:var(--panel)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.ways{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ways li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
+.ways li::before{content:"";flex:none;width:16px;height:16px;margin-top:5px;border-radius:50%;border:4px solid var(--blue)}
+
+/* MES */
+.mes{background:var(--bg);color:var(--ink)}
+.mes .lede{color:var(--mute)}
+.mes h2{color:var(--ink)}
+.flow{margin:34px 0 40px}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(120px,1fr));position:relative;min-width:760px}
+.flow ol::before{content:"";position:absolute;left:8%;right:8%;top:14px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--amber) 0 34%,var(--red) 34% 50%,var(--blue) 50% 67%,var(--red) 67% 84%,var(--green) 84%)}
+.flow li{position:relative;text-align:center;padding:0 6px}
+.flow li::before{content:"";display:block;width:38px;height:38px;margin:0 auto 12px;border-radius:50%;background:var(--bg);border:6px solid var(--ink);box-shadow:0 0 0 4px var(--bg);transition:transform .2s,background .2s}
+.flow li:hover::before{transform:scale(1.15);background:var(--amber)}
+.flow b{display:block;font-size:16px}
+.flow span{font-size:14px;color:var(--mute)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.area{background:var(--panel);border-radius:22px;padding:26px 28px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04);transition:transform .25s,border-color .25s,box-shadow .25s}
+.area:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:0 18px 40px -18px rgba(0,0,0,.25)}
+.area h3{display:flex;align-items:center;gap:12px;margin-bottom:14px;color:var(--ink)}
+.area h3 i{flex:none;width:30px;height:30px;border-radius:50%;border:7px solid;background:var(--bg)}
+.area ul{list-style:none;margin:0;padding:0;color:var(--mute)}
+.area li{margin:7px 0;position:relative;padding-left:18px}
+.area li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--line);box-shadow:inset 0 0 0 2px var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tags span{font-size:13px;font-weight:600;padding:3px 11px;border-radius:12px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.area.lead{background:color-mix(in srgb,var(--amber) 9%,var(--bg));border-color:color-mix(in srgb,var(--amber) 35%,var(--line));grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px}
+.area.lead h3{grid-column:1/-1;font-size:24px}
+
+/* projects */
+.projs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:30px}
+.proj{border:1px solid var(--line);border-radius:18px;padding:24px 26px;display:flex;flex-direction:column;background:var(--bg);box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px -12px rgba(0,0,0,.18);transition:transform .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 40px -16px rgba(0,0,0,.3)}
+.proj .k{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.proj .k::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.proj h3{margin-bottom:10px}
+.proj ul{margin:0;padding-left:18px}
+.proj li{margin:5px 0}
+.proj .tags span{background:var(--panel);color:var(--ink)}
+.proj .tags{margin-top:auto;padding-top:14px}
+/* skills */
+.lines{display:grid;gap:26px;margin-top:30px}
+.sline{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px;align-items:start}
+.sline h3{font-size:18px;padding-top:6px}
+.sline h3 small{display:block;font-weight:500;font-size:14px;color:var(--mute);margin-top:4px}
+.stops{display:flex;flex-wrap:wrap;gap:8px;position:relative;padding:4px 0}
+.stops span{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 15px 0 9px;border-radius:19px;border:2px solid var(--c);font-weight:600;font-size:15px;background:var(--bg);transition:background .2s,color .2s,transform .2s}
+.stops span:hover{transform:translateY(-2px)}
+.stops span::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+
+/* experience */
+.exp{background:var(--tint);color:var(--ink);position:relative;overflow:hidden}
+.exp::after{content:"";position:absolute;left:-14vw;bottom:-18vw;width:50vw;height:50vw;border-radius:50%;background:rgba(30,58,138,.05);pointer-events:none}
+.exp .wrap{position:relative;z-index:1}
+.exp .lede{color:var(--mute)}
+.tl h3{color:var(--ink)}
+.tl{list-style:none;margin:34px 0 0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:15px;top:10px;bottom:10px;width:10px;border-radius:5px;background:linear-gradient(180deg,var(--green) 0 22%,var(--amber) 22% 68%,var(--blue) 68%)}
+.tl li{position:relative;padding:0 0 36px 64px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:2px;top:2px;width:36px;height:36px;border-radius:50%;background:var(--bg);border:5px solid var(--c,var(--blue))}
+.tl .when{font-size:14px;font-weight:700;color:color-mix(in srgb,var(--c,var(--red)) 75%,var(--ink))}
+.tl h3{font-size:22px;margin:2px 0 4px}
+.tl .co{font-weight:600;color:var(--mute);margin-bottom:8px}
+.tl p{max-width:70ch}
+.journey{margin:30px 0 10px}
+.journey ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));position:relative;min-width:680px}
+.journey ol::before{content:"";position:absolute;left:10%;right:10%;top:13px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--mute) 0 25%,var(--blue) 25% 50%,var(--amber) 50% 75%,var(--green) 75%)}
+.journey li{position:relative;text-align:center;padding:0 6px}
+.journey li::before{content:"";display:block;width:34px;height:34px;margin:0 auto 10px;border-radius:50%;background:var(--bg);border:6px solid var(--c);transition:transform .2s}
+.journey li:hover::before{transform:scale(1.15)}
+.journey li.now::before{background:var(--c);box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 30%,transparent)}
+.journey em{display:block;font-style:normal;font-weight:800;font-size:14px;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.journey b{display:block;font-size:16px;line-height:1.25}
+.journey span{font-size:13.5px;color:var(--mute)}
+.tl .card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:20px 24px;transition:transform .25s,border-color .25s}
+.tl li:hover .card{transform:translateY(-3px);border-color:var(--c)}
+.tl .tags span{background:var(--panel);color:var(--ink)}
+.tl .now{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;padding:1px 9px;border-radius:10px;background:var(--amber);color:#1f2933;vertical-align:middle}
+.todo{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);border:1.5px dashed var(--mute);border-radius:10px;padding:1px 9px}
+
+/* education + contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.edu{border-left:10px solid var(--blue);padding:6px 0 6px 22px;margin-top:22px}
+.edu strong{display:block;font-size:28px;font-weight:800;line-height:1.15}
+.contact .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:22px}
+.ph{border:2px dashed var(--line);border-radius:14px;padding:16px 18px}
+.ph b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.ph span,.ph a{font-size:17px;font-weight:600;overflow-wrap:anywhere}
+.ph.done{border-style:solid}
+.langs{margin-top:28px}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+footer{background:var(--tint);color:var(--ink);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute)}
+
+@media(max-width:900px){
+ .hero .wrap,.about .wrap,.two,.area.lead{grid-template-columns:minmax(0,1fr)}
+ .sline{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(max-width:700px){
+ .flow ol,.journey ol{grid-template-columns:minmax(0,1fr);min-width:0;gap:18px}
+ .flow ol::before,.journey ol::before{left:16px;right:auto;top:6px;bottom:6px;width:6px;height:auto}
+ .journey ol::before{left:14px}
+ .flow ol::before{background:linear-gradient(180deg,var(--amber) 0 34%,var(--red) 34% 50%,var(--blue) 50% 67%,var(--red) 67% 84%,var(--green) 84%)}
+ .journey ol::before{background:linear-gradient(180deg,var(--mute) 0 25%,var(--blue) 25% 50%,var(--amber) 50% 75%,var(--green) 75%)}
+ .flow li,.journey li{text-align:left;padding:2px 0 0 50px;min-height:34px}
+ .flow li::before,.journey li::before{position:absolute;left:0;top:0;margin:0}
+ .xflow{padding:10px 8px}
+ .xinfo{font-size:13.5px}
+ .hero h1{font-size:clamp(36px,11vw,48px)}
+ .btns{gap:8px}
+ .btns .btn{flex:1 1 auto;justify-content:center}
+}
+
+@media(max-width:700px){
+ .scroll{scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .scroll::-webkit-scrollbar{display:none}
+ .xp{padding:14px;border-radius:22px}
+ .xp-head strong{font-size:22px}
+ .xp-head .hubm{width:46px;height:46px;font-size:12px}
+ .xflow{padding:8px 4px}
+ .xp-route ol{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+ .xp-route ol::before{display:none}
+ .facts strong{font-size:24px}
+}
+.map .xflow svg{min-width:0;max-width:100%}
+@media(max-width:700px){
+ .tl{margin-top:22px}
+ .tl::before{left:8px;width:6px;border-radius:3px}
+ .tl li{padding:0 0 20px 30px}
+ .tl li::before{left:0;top:20px;width:22px;height:22px;border-width:4px}
+ .tl .card{padding:16px 16px;border-radius:16px}
+ .tl h3{font-size:19px;line-height:1.25}
+ .tl .when{font-size:13px}
+ .tl .co{font-size:14.5px}
+ .tl p{font-size:15px;line-height:1.55}
+ .tl .tags{gap:6px}
+ .tl .tags span{font-size:12.5px}
+ .tl li:hover .card{transform:none}
+}
+.kebab{display:none}
+nav b small{display:none}
+@media(max-width:900px){
+ nav .wrap{position:relative;justify-content:flex-start;padding:10px 14px;gap:12px}
+ nav b{display:flex;flex-direction:column;font-size:17px;line-height:1.15;letter-spacing:-.01em}
+ nav b small{display:block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.02em}
+ .kebab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--tint);cursor:pointer;padding:0;transition:background .2s,transform .2s}
+ .kebab span{display:block;width:5px;height:5px;border-radius:50%;background:var(--blue);transition:transform .25s}
+ .kebab:active{transform:scale(.94)}
+ .kebab[aria-expanded="true"]{background:var(--blue)}
+ .kebab[aria-expanded="true"] span{background:#fff}
+ nav .scroll{display:block;position:absolute;left:12px;right:12px;top:calc(100% + 8px);background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 48px -20px rgba(15,23,42,.45);padding:8px;z-index:10;opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
+ nav.open .scroll{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .2s,transform .2s}
+ nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ nav ul::before{display:none}
+ nav a{min-height:48px;padding:0 14px;font-size:15.5px;border-radius:14px;background:var(--panel);justify-content:flex-start}
+ nav a::before{display:block;width:8px;height:8px;border:0;background:var(--blue);flex:none}
+ nav a:hover,nav a:focus-visible{background:var(--tint);color:var(--blue)}
+ nav a:hover::before,nav a:focus-visible::before{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections"><div class="wrap">
+ <button class="kebab" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlist"><span></span><span></span><span></span></button>
+ <b>Sachin Zambre<small>MES · .NET backend</small></b>
+ <div class="scroll" id="navlist"><ul>
+  <li><a href="#mes">MES</a></li>
+  <li><a href="#projects">Projects</a></li>
+  <li><a href="#skills">Skills</a></li>
+  <li><a href="#experience">Experience</a></li>
+  <li><a href="#education">Education</a></li>
+  <li><a href="#contact">Contact</a></li>
+ </ul></div>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+ <div>
+  <h1>Sachin Zambre</h1>
+  <p class="role">Backend .NET developer <span>specialising in MES</span></p>
+  <p class="lede" style="font-size:20px;color:var(--ink);font-weight:600">I build MES backends that carry machine data from the PLC on the shop floor through to the ERP.</p>
+  <p class="lede">Production flow and traceability, quality and SPC, live dashboards, and the client work that keeps a plant's MES running.</p>
+  <div class="facts">
+   <div><strong><span data-yrs>4</span>+ years</strong>software development</div>
+   <div><strong>3 MES</strong>projects</div>
+   <div><strong>Pune</strong>Maharashtra, India</div>
+  </div>
+  <div class="btns">
+   <a class="btn main" href="resume.html">Download resume</a>
+   <a class="btn" href="#mes">See my MES work</a>
+   <a class="btn" href="#contact">Get in touch</a>
+   <a class="btn" href="https://www.linkedin.com/in/sachin-zambre-1ba003215" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+ </div>
+ <div class="map">
+  <div class="xp" aria-label="Where my expertise comes from">
+   <div class="xp-head"><span class="hubm">MES</span><div><strong>MES specialist</strong><small><span data-yrs>4</span>+ years · from the PLC on the machine to the ERP in the office</small></div></div>
+   <div class="xflow" role="img" aria-label="MES system design with MES at the centre: machines and PLCs exchange signals with MES in both directions over Modbus TCP/IP and Siemens S7, OPC Server links the shop floor, ERP syncs production plans, SQL Server and Oracle store data, Redis and RabbitMQ carry messages, and live dashboards show the zones. The MES core is built in C#, .NET Core and ASP.NET Core.">
+    <svg viewBox="0 0 560 380">
+     <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a8a"/></marker>
+     </defs>
+     <circle cx="280" cy="190" r="150" fill="none" stroke="rgba(30,58,138,.14)" stroke-width="1.5" stroke-dasharray="3 7"/>
+     <path class="wire two" d="M178 88L224 132"/><path class="wire" d="M148 190H204"/><path class="wire two" d="M224 248L178 292"/><path class="wire two" d="M336 132L382 88"/><path class="wire" d="M356 190H412"/><path class="wire two" d="M336 248L382 292"/>
+     <g class="hot" data-k="plc" tabindex="0" role="button" aria-label="Machines and PLC"><rect class="node" x="15" y="34" width="160" height="76" rx="14"/><text class="lbl" x="95" y="58" text-anchor="middle">Machines and PLC</text><text class="sub" x="95" y="76" text-anchor="middle">Modbus TCP/IP · Siemens S7</text><text class="sub" x="95" y="93" text-anchor="middle">EasyModbus · S7.Net</text></g>
+     <g class="hot" data-k="opc" tabindex="0" role="button" aria-label="OPC Server"><rect class="node" x="5" y="152" width="140" height="76" rx="14"/><text class="lbl" x="75" y="176" text-anchor="middle">OPC Server</text><text class="sub" x="75" y="194" text-anchor="middle">Live tags · status</text><text class="sub" x="75" y="211" text-anchor="middle">Multithreading</text></g>
+     <g class="hot" data-k="db" tabindex="0" role="button" aria-label="Database"><rect class="node" x="15" y="272" width="160" height="76" rx="14"/><text class="lbl" x="95" y="296" text-anchor="middle">Database</text><text class="sub" x="95" y="314" text-anchor="middle">SQL Server · Oracle</text><text class="sub" x="95" y="331" text-anchor="middle">Stored procs · Query tuning</text></g>
+     <g class="hot" data-k="erp" tabindex="0" role="button" aria-label="ERP"><rect class="node" x="385" y="34" width="160" height="76" rx="14"/><text class="lbl" x="465" y="58" text-anchor="middle">ERP</text><text class="sub" x="465" y="76" text-anchor="middle">Plan sync · REST APIs</text><text class="sub" x="465" y="93" text-anchor="middle">Background jobs · JWT</text></g>
+     <g class="hot" data-k="dash" tabindex="0" role="button" aria-label="Dashboards"><rect class="node" x="415" y="152" width="140" height="76" rx="14"/><text class="lbl" x="485" y="176" text-anchor="middle">Dashboards</text><text class="sub" x="485" y="194" text-anchor="middle">Zones · QC · SPC</text><text class="sub" x="485" y="211" text-anchor="middle">QDAS · E-Plan</text></g>
+     <g class="hot" data-k="msg" tabindex="0" role="button" aria-label="Messaging and deploy"><rect class="node" x="385" y="272" width="160" height="76" rx="14"/><text class="lbl" x="465" y="296" text-anchor="middle">Messaging and deploy</text><text class="sub" x="465" y="314" text-anchor="middle">Redis · RabbitMQ</text><text class="sub" x="465" y="331" text-anchor="middle">Docker · Nginx · IIS</text></g>
+     <g class="hot" data-k="mes" tabindex="0" role="button" aria-label="MES core">
+     <circle cx="280" cy="190" r="82" fill="rgba(47,111,222,.2)"/>
+     <circle class="me" cx="280" cy="190" r="72" style="stroke-width:3.5;fill:#1e3a8a"/>
+     <text class="lbl" x="280" y="176" text-anchor="middle" style="font-size:24px;font-weight:800;fill:#fff">MES</text>
+     <text class="sub" x="280" y="196" text-anchor="middle" style="fill:#fff;font-size:11.5px;font-weight:700">C# · .NET Core</text>
+     <text class="sub" x="280" y="212" text-anchor="middle" style="fill:#fff;font-size:11.5px;font-weight:700">ASP.NET Core APIs</text>
+     <text class="sub" x="280" y="228" text-anchor="middle" style="fill:rgba(255,255,255,.8)">Tracking · traceability</text>
+     </g>
+    </svg>
+    <div class="xinfo" aria-live="polite"><b>Tap or hover any part</b><span>to see what I built there and the tools I used.</span></div>
+   </div>
+   <div class="xp-route"><h3>My route to MES</h3><ol>
+    <li style="--c:var(--mute)"><em>May 2022</em><b>MCA</b>Shivaji University</li>
+    <li style="--c:var(--blue)"><em>Aug 2022</em><b>Kale Logistics</b>APIs, SQL tuning</li>
+    <li style="--c:var(--amber)"><em>Jun 2023</em><b>Kneo Automation</b>MES, PLC, SPC</li>
+    <li class="now" style="--c:var(--green)"><em>Mar 2026</em><b>Capgemini</b>Enterprise MES</li>
+   </ol></div>
+   <div class="xp-row" style="--c:var(--amber)"><i></i><div><h3>Shop floor and PLC</h3><div class="xp-chips"><span>Modbus TCP/IP</span><span>S7.Net</span><span>OPC Server</span><span>PLC integration</span></div><small>Used in <b>Golde MES</b> · <b>Jayshree MES</b></small></div></div>
+   <div class="xp-row" style="--c:var(--red)"><i></i><div><h3>Backend .NET</h3><div class="xp-chips"><span>C#</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework</span></div><small>Used at <b>Kneo Automation</b> · <b>Capgemini</b></small></div></div>
+   <div class="xp-row" style="--c:var(--blue)"><i></i><div><h3>Data</h3><div class="xp-chips"><span>SQL Server</span><span>Oracle</span><span>Stored procedures</span><span>Query tuning</span></div><small>Used in <b>Railways Inspection</b> · <b>Kale Logistics</b></small></div></div>
+   <div class="xp-row" style="--c:var(--mute)"><i></i><div><h3>Quality and SPC</h3><div class="xp-chips"><span>SPC</span><span>QDAS</span><span>E-Plan</span></div><small>Used in <b>Railways Inspection</b> · <b>Ballooning</b> · <b>Tata Motors QC</b></small></div></div>
+   <div class="xp-row" style="--c:var(--green)"><i></i><div><h3>Tools and delivery</h3><div class="xp-chips"><span>Docker</span><span>Redis</span><span>RabbitMQ</span><span>Nginx · IIS</span><span>Azure</span></div><small>Used at <b>Kneo Automation</b> · ERP sync and deployments</small></div></div>
+  </div>
+  <div class="scroll" hidden>
+  <svg viewBox="0 0 600 440" role="img" aria-label="Metro map of skills: four lines for backend, data, shop floor and tools meet at an MES interchange">
+   <!-- lines -->
+   <path class="ln" stroke="var(--red)" d="M30 200H575"/>
+   <path class="ln" stroke="var(--sky)" d="M190 30V90L380 280V410"/>
+   <path class="ln" stroke="var(--amber)" d="M40 400H180L300 280V120L380 40H575"/>
+   <path class="ln" stroke="var(--green)" d="M380 400H460L520 340V270"/>
+   <!-- line names -->
+   <text class="nm" x="30" y="168" style="fill:#9db8f2">Backend</text>
+   <text class="nm" x="202" y="28" style="fill:var(--sky)">Data</text>
+   <text class="nm" x="575" y="24" text-anchor="end" style="fill:var(--amber)">Shop floor</text>
+   <text class="nm" x="534" y="262" style="fill:#9db8f2">Tools</text>
+   <!-- stations -->
+   <g>
+    <circle class="st" cx="62" cy="200" r="7"/><text x="62" y="188" text-anchor="middle">C#</text>
+    <circle class="st" cx="170" cy="200" r="7"/><text x="170" y="188" text-anchor="middle">ASP.NET Core</text>
+    <circle class="st" cx="430" cy="200" r="7"/><text x="430" y="188" text-anchor="middle">Entity Framework</text>
+    <circle class="st" cx="540" cy="200" r="7"/><text x="540" y="188" text-anchor="middle">Web API</text>
+
+    <circle class="st" cx="190" cy="50" r="7"/><text x="203" y="54">SQL Server</text>
+    <circle class="st" cx="245" cy="145" r="7"/><text x="232" y="149" text-anchor="end">Oracle</text>
+    <circle class="st" cx="340" cy="240" r="7"/><text x="353" y="244">Stored procedures</text>
+    <circle class="st" cx="380" cy="330" r="7"/><text x="393" y="334">Query tuning</text>
+
+    <circle class="st" cx="62" cy="400" r="7"/><text x="62" y="426" text-anchor="middle">Modbus TCP/IP</text>
+    <circle class="st" cx="145" cy="400" r="7"/><text x="145" y="426" text-anchor="middle">S7.Net</text>
+    <circle class="st" cx="240" cy="340" r="7"/><text x="227" y="344" text-anchor="end">PLC integration</text>
+    <circle class="st" cx="300" cy="140" r="7"/><text x="313" y="144">Dashboards</text>
+    <circle class="st" cx="430" cy="40" r="7"/><text x="430" y="64" text-anchor="middle">OPC</text>
+    <circle class="st" cx="525" cy="40" r="7"/><text x="525" y="64" text-anchor="middle">ERP sync</text>
+
+    <circle class="st" cx="380" cy="400" r="9"/><text x="380" y="428" text-anchor="middle">Redis</text>
+    <circle class="st" cx="430" cy="400" r="7"/><text x="430" y="428" text-anchor="middle">Docker</text>
+    <circle class="st" cx="490" cy="370" r="7"/><text x="503" y="374">Nginx · IIS</text>
+    <circle class="st" cx="520" cy="290" r="7"/><text x="533" y="294">Azure</text>
+   </g>
+   <!-- MES interchange -->
+   <circle class="pulse" cx="300" cy="200" r="26"/>
+   <rect class="hub" x="276" y="176" width="48" height="48" rx="24" style="fill:var(--amber);stroke:#fff;stroke-width:5"/>
+   <text class="hub" x="300" y="205" text-anchor="middle" style="font-weight:800;font-size:14px;fill:#1f2933">MES</text>
+  </svg>
+  </div>
+ </div>
+</div></header>
+
+
+<section id="mes" class="band mes"><div class="wrap">
+ <h2>MES expertise</h2>
+ <p class="lede">I've worked on every layer of a manufacturing execution system, from the PLC on the machine to the ERP in the office.</p>
+
+
+ <div class="areas">
+  <div class="area lead">
+   <h3><i style="border-color:var(--amber)"></i>PLC and machine communication</h3>
+   <ul>
+    <li>Integrated machines and PLCs over Modbus TCP/IP, Siemens S7 and OPC Server</li>
+    <li>Live status monitoring, parameter tracking and production data capture</li>
+    <li>Built a Modbus client for curing-chamber machines using EasyModbus</li>
+    <li>Read and write coils and registers</li>
+   </ul>
+   <ul>
+    <li>Bitwise decoding of machine status words</li>
+    <li>Connection management with timeout and reset handling</li>
+    <li>Machine addresses kept in database tables, not in code</li>
+    <li>Worked closely with automation, PLC and LabVIEW teams</li>
+   </ul>
+   <div class="tags" style="grid-column:1/-1"><span>Modbus TCP/IP</span><span>EasyModbus</span><span>Siemens S7 (S7.Net)</span><span>OPC Server</span><span>C#</span><span>Multithreading</span></div>
+  </div>
+
+  <div class="area">
+   <h3><i style="border-color:var(--red)"></i>Production flow and traceability</h3>
+   <ul>
+    <li>Real-time production flow and trolley movement</li>
+    <li>Barcode-based validation, correct station sequence and duplicate scan prevention</li>
+    <li>FIFO logic, production planning and alarms</li>
+    <li>Unique production cycle numbers, transaction logging and end-to-end traceability</li>
+   </ul>
+   <div class="tags"><span>ASP.NET Core</span><span>C#</span><span>SQL Server</span></div>
+  </div>
+
+  <div class="area">
+   <h3><i style="border-color:var(--amber)"></i>Production zone dashboards</h3>
+   <ul>
+    <li>Live MES dashboards across zones: warming, priming, curing, encapsulation, bending, sealing, rework and firewall</li>
+    <li>Dashboard data served by stored procedures</li>
+    <li>Status colours so each trolley's state reads at a glance</li>
+   </ul>
+   <div class="tags"><span>SQL Server</span><span>Stored procedures</span></div>
+  </div>
+
+  <div class="area">
+   <h3><i style="border-color:var(--blue)"></i>Quality and SPC</h3>
+   <ul>
+    <li>Statistical Process Control (SPC) built into production workflows</li>
+    <li>Real-time inspection and quality control APIs</li>
+    <li>Inspection plans with E-Plan; QDAS on the quality backend</li>
+    <li>Finished goods (FG), sub-assembly (SA), QC and rework modules</li>
+   </ul>
+   <div class="tags"><span>SPC</span><span>E-Plan</span><span>QDAS</span></div>
+  </div>
+
+  <div class="area">
+   <h3><i style="border-color:var(--green)"></i>ERP integration</h3>
+   <ul>
+    <li>Production plan sync between ERP and the shop floor</li>
+    <li>Background processing for long-running ERP calls</li>
+    <li>Token-expiry handling and sync error tracking</li>
+   </ul>
+   <div class="tags"><span>REST</span><span>Background jobs</span><span>RabbitMQ</span></div>
+  </div>
+
+  <div class="area">
+   <h3><i style="border-color:var(--ink)"></i>MES development and support</h3>
+   <ul>
+    <li>Development on the Hydra MES for TE Connectivity at Capgemini</li>
+    <li>Oracle queries and badge-number lookups</li>
+    <li>Working with the client on MES issues and new requirements</li>
+    <li>Access and permission issues; raising deployment requests for releases</li>
+   </ul>
+   <div class="tags"><span>Oracle</span><span>.NET</span><span>Client interaction</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="projects" class="band" style="background:var(--panel)"><div class="wrap">
+ <h2>Projects</h2>
+ <p class="lede">MES projects first, then inspection projects for rail and automotive.</p>
+ <div class="projs">
+  <div class="proj" style="--c:var(--green)">
+   <div class="k">Enterprise MES · Capgemini · Current</div><h3>Hydra MES for TE Connectivity</h3>
+   <ul>
+    <li>Work directly with the client to understand and resolve issues in their MES</li>
+    <li>Develop new features from the client's new requirements</li>
+    <li>Raise deployment requests once changes are developed and tested</li>
+    <li>Oracle queries, badge-number lookups, and access and permission fixes</li>
+   </ul>
+   <div class="tags"><span>Enterprise MES</span><span>Client interaction</span><span>Oracle</span><span>.NET</span></div>
+  </div>
+  <div class="proj" style="--c:var(--amber)">
+   <div class="k">MES</div><h3>Golde MES</h3>
+   <ul>
+    <li>Digitised shop-floor operations across eight production zones, from Warming to Firewall, with <b>24 machines on live data</b></li>
+    <li>Backend services for real-time production flow, trolley movement and barcode validation</li>
+    <li>Machines and PLCs integrated over Modbus TCP/IP, Siemens S7 and OPC Server</li>
+    <li>FIFO logic, production planning, alarms and end-to-end traceability</li>
+    <li>Worked closely with automation, PLC and LabVIEW teams to match the software to real plant processes</li>
+   </ul>
+   <div class="tags"><span>ASP.NET Core</span><span>C#</span><span>Modbus</span><span>S7</span><span>OPC</span></div>
+  </div>
+  <div class="proj" style="--c:var(--amber)">
+   <div class="k">MES</div><h3>Jayshree MES</h3>
+   <ul>
+    <li><b>14 production lines and 19 machines tracked</b>: 13 sub-assembly lines and a 6-station main line</li>
+    <li>Production workflow system that validates and tracks part scanning across stations</li>
+    <li>Checks for correct sequence, station accuracy and duplicate scans</li>
+    <li>Unique production cycle numbers and transaction logging for traceability</li>
+    <li>Automated activation and initialization of production workflows</li>
+    <li>Sequential processing of parent and child parts and station transitions</li>
+    <li>Met specific production requirements through rigorous testing and optimization</li>
+   </ul>
+   <div class="tags"><span>.NET Core</span><span>SQL Server</span><span>Workflow</span></div>
+  </div>
+  <div class="proj" style="--c:var(--blue)">
+   <div class="k">Inspection</div><h3>Railways Inspection System</h3>
+   <ul>
+    <li>Led the SPC system for continuous quality monitoring in railway operations</li>
+    <li>Data pipelines for large volumes of inspection data, with faster retrieval</li>
+    <li>SQL Server solutions for storing large-scale inspection records</li>
+    <li>Inspection plans in E-Plan for railway safety and compliance</li>
+    <li>Automated inspection approvals for timely reporting</li>
+   </ul>
+   <div class="tags"><span>SPC</span><span>SQL Server</span><span>E-Plan</span></div>
+  </div>
+  <div class="proj" style="--c:var(--blue)">
+   <div class="k">Inspection</div><h3>Ballooning Project</h3>
+   <ul>
+    <li>Inspection plans built with E-Plan, integrated with C# and .NET Core</li>
+    <li>SQL Server storage tuned for fast retrieval</li>
+    <li>SPC for quality assurance and process improvement</li>
+    <li>Stored procedures that streamline inspection</li>
+   </ul>
+   <div class="tags"><span>C#</span><span>.NET Core</span><span>SPC</span></div>
+  </div>
+  <div class="proj" style="--c:var(--red)">
+   <div class="k">Inspection</div><h3>Tata Motors Quality Control</h3>
+   <ul>
+    <li>Led a quality control initiative for Tata Motors, with Microsoft SQL and QDAS on the backend</li>
+    <li>SaaS application for real-time delivery tracking, management and analytics</li>
+    <li>Custom APIs to integrate with user applications</li>
+    <li>Scrum delivery and deployment on client servers</li>
+   </ul>
+   <div class="tags"><span>SQL Server</span><span>QDAS</span><span>REST APIs</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section id="skills" class="band"><div class="wrap">
+ <h2>Skills</h2>
+ <p class="lede">Grouped the way I use them, each line with the tools I work with every day.</p>
+ <div class="lines" id="lines"></div>
+</div></section>
+
+<section id="experience" class="band exp"><div class="wrap">
+ <h2>Experience</h2>
+ <p class="lede">From logistics software to the factory floor: each move took me closer to MES.</p>
+ <ol class="tl">
+  <li style="--c:var(--green)"><div class="card">
+   <div class="when">March 2026 to now <span class="now">Now</span></div>
+   <h3>Consultant (B2)</h3>
+   <div class="co">Capgemini · Pune</div>
+   <p>MES development team on the Hydra project for TE Connectivity. I work with the client to fix issues in their MES, develop new features from their requirements, and raise deployment requests for each release.</p>
+   <div class="tags"><span>Enterprise MES</span><span>Client interaction</span><span>Oracle</span><span>.NET</span></div>
+  </div></li>
+  <li style="--c:var(--amber)"><div class="card">
+   <div class="when">June 2023 to March 2026</div>
+   <h3>Backend Developer</h3>
+   <div class="co">Kneo Automation Pvt Ltd · Pune</div>
+   <p>Backend development for industrial automation projects with C# and .NET Core. Built MES production workflows, real-time shop-floor tracking and PLC integration, and brought SPC into quality workflows. Designed and tuned SQL Server databases and stored procedures, and deployed with Docker, Nginx and IIS.</p>
+   <div class="tags"><span>MES</span><span>PLC integration</span><span>SPC</span><span>SQL Server</span><span>Docker</span></div>
+  </div></li>
+  <li style="--c:var(--blue)"><div class="card">
+   <div class="when">August 2022 to May 2023</div>
+   <h3>Programmer Analyst</h3>
+   <div class="co">Kale Logistics Solutions · Kolhapur</div>
+   <p>Front-end interfaces and backend APIs for logistics applications. Improved performance by reworking database structures and tuning SQL queries, helped deliver a SaaS quality control platform with real-time tracking and analytics, and worked with clients to turn their needs into software.</p>
+   <div class="tags"><span>Web APIs</span><span>SQL tuning</span><span>SaaS QC platform</span></div>
+  </div></li>
+ </ol>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <div id="education">
+  <h2>Education</h2>
+  <div class="edu">
+   <strong>Master of Computer Applications (MCA)</strong>
+   <p class="lede">Shivaji University, Kolhapur · May 2022</p>
+  </div>
+  <div class="edu" style="border-color:var(--amber)">
+   <strong>Bachelor of Computer Applications (BCA)</strong>
+   <p class="lede">PDVP College, Tasgaon · May 2020</p>
+  </div>
+  <div class="langs"><h3>Languages</h3><p class="lede">English, Hindi and Marathi</p></div>
+ </div>
+ <div id="contact" class="contact">
+  <h2>Contact</h2>
+  <p class="lede">Happy to talk about MES and backend .NET work.</p>
+  <div class="grid">
+   <div class="ph done"><b>Email</b><a href="mailto:sachinzambre2win@gmail.com">sachinzambre2win@gmail.com</a></div>
+   <div class="ph done"><b>Phone</b><a href="tel:+917387382182">+91 73873 82182</a></div>
+   <div class="ph done"><b>LinkedIn</b><a href="https://www.linkedin.com/in/sachin-zambre-1ba003215" target="_blank" rel="noopener">linkedin.com/in/sachin-zambre-1ba003215</a></div>
+   <div class="ph"><b>GitHub</b><span>Add your GitHub link</span></div>
+  </div>
+  <p class="note">Dashed boxes are placeholders to fill in.</p>
+  <p class="note">Based in Pune, India.</p>
+ </div>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+ <span>Sachin Zambre · Backend .NET and MES developer</span>
+ <span>Pune, Maharashtra</span>
+</div></footer>
+
+<script>
+{
+ const lines=[
+  ['Backend','C# and .NET','var(--red)',['C#','.NET Core','ASP.NET Core','ASP.NET MVC','.NET Framework','Web API','REST APIs','Entity Framework','ADO.NET','LINQ','Blazor','Multithreading','JWT auth','Microservices']],
+  ['Data','Design, tuning, messaging','var(--blue)',['SQL Server','Oracle','Stored procedures','Query optimisation','Database design','Redis','RabbitMQ']],
+  ['Shop floor','MES, machines, quality','var(--amber)',['PLC integration','Modbus TCP/IP','EasyModbus','Siemens S7 (S7.Net)','OPC Server','SPC','QDAS','E-Plan','ERP integrations']],
+  ['Frontend','For dashboards and apps','var(--black)',['JavaScript','HTML','CSS','Angular','React','jQuery','Bootstrap']],
+  ['Tools','Build and run','var(--green)',['Docker','Nginx','IIS','GitHub','Visual Studio','Postman','Azure (basic)','ChatGPT','Gemini','Bolt']],
+  ['Also','Languages and practice','var(--mute)',['C++','Java','Agile (Scrum)','SDLC','Object-oriented design']]
+ ];
+ const since=new Date(2022,7,1),now=new Date();
+ let yrs=now.getFullYear()-since.getFullYear();if(now.getMonth()<since.getMonth())yrs--;
+ yrs=Math.max(yrs,1);
+ const words=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
+ document.querySelectorAll('[data-yrs]').forEach(el=>el.textContent=yrs);
+ document.querySelectorAll('[data-yrs-w]').forEach(el=>el.textContent=words[yrs]||yrs);
+ const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+ document.getElementById('lines').innerHTML=lines.map(([n,s,c,items])=>
+  `<div class="sline" style="--c:${c}"><h3>${esc(n)}<small>${esc(s)}</small></h3><div class="stops">${items.map(i=>`<span>${esc(i)}</span>`).join('')}</div></div>`).join('');
+}
+</script>
+<script>
+{const D={
+plc:["Machines and PLC","Two-way signals between MES and PLCs: MES sends signals to the PLC and reads signals back. 24 machines on live data at Golde MES, and 19 machines tracked at Jayshree MES.",["Modbus TCP/IP","Siemens S7","EasyModbus","S7.Net","PLC integration"]],
+opc:["OPC Server","Live machine status, parameter tracking and production data capture on the shop floor.",["OPC Server","Multithreading","C#"]],
+db:["Database","SQL Server design, stored procedures and query tuning at Kneo, large-scale inspection records for Railways, and Oracle queries for Hydra MES at Capgemini.",["SQL Server","Oracle","Stored procedures","Query tuning"]],
+erp:["ERP","Production plans synced between the ERP and MES through REST APIs and background jobs.",["REST APIs","Background jobs","JWT","ASP.NET Core"]],
+dash:["Dashboards","Live zone and quality views for the shop floor, and SPC systems for Railways, Ballooning and Tata Motors.",["SPC","QDAS","E-Plan"]],
+msg:["Messaging and deploy","Asynchronous design with Redis and RabbitMQ, deployed with Docker, Nginx and IIS.",["Redis","RabbitMQ","Docker","Nginx","IIS"]],
+mes:["MES core","Golde MES across 8 production zones, Jayshree MES across 14 production lines, and Hydra MES for TE Connectivity at Capgemini: production flow, FIFO, barcode validation, alarms and end-to-end traceability.",["C#",".NET Core","ASP.NET Core","FIFO","Traceability"]]};
+const box=document.querySelector('.xinfo'),svg=document.querySelector('.xflow svg'),def=box&&box.innerHTML;
+if(box){const hs=[...document.querySelectorAll('.xflow .hot')];
+const fit=()=>{box.style.minHeight='';let m=box.offsetHeight;const keep=box.innerHTML;Object.keys(D).forEach(k=>{const d=D[k];box.innerHTML='<b>'+d[0]+'</b><span>'+d[1]+'</span><div class="t">'+d[2].map(x=>'<i>'+x+'</i>').join('')+'</div>';m=Math.max(m,box.offsetHeight);});box.innerHTML=keep;box.style.minHeight=m+'px';};
+fit();let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(fit,150)});if(document.fonts)document.fonts.ready.then(fit);
+const show=g=>{const d=D[g.dataset.k];box.innerHTML='<b>'+d[0]+'</b><span>'+d[1]+'</span><div class="t">'+d[2].map(x=>'<i>'+x+'</i>').join('')+'</div>';};
+hs.forEach(g=>{g.addEventListener('mouseenter',()=>show(g));g.addEventListener('focus',()=>show(g));
+g.addEventListener('click',()=>{const on=g.classList.contains('on');hs.forEach(h=>h.classList.remove('on'));if(on){svg.classList.remove('sel');box.innerHTML=def;}else{g.classList.add('on');svg.classList.add('sel');show(g);}});
+g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.click();}});
+g.addEventListener('mouseleave',()=>{const s=hs.find(h=>h.classList.contains('on'));s?show(s):box.innerHTML=def;});});}}
+</script>
+<script>
+(()=>{const n=document.querySelector('nav'),k=n.querySelector('.kebab');
+const set=o=>{n.classList.toggle('open',o);k.setAttribute('aria-expanded',o);k.setAttribute('aria-label',o?'Close menu':'Open menu')};
+k.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});
+n.querySelectorAll('.scroll a').forEach(a=>a.addEventListener('click',()=>set(false)));
+document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
+</script>
+<script>
+(()=>{if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+addEventListener('load',()=>scrollTo(0,0));
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});})();
+</script>
+</body>
+</html>
