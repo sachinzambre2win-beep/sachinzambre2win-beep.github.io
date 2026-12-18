@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Sachin Zambre portfolio</title>
 <meta name="claude:search" content="A personal developer portfolio website for a backend .NET developer who specialises in manufacturing execution systems (MES). It opens with a metro-map style illustration of the skill stack, then covers MES expertise, PLC communication, skills, an experience timeline, education and contact details. A bold cobalt-blue hero with an animated transit-line map, white sections and amber, red and green accents, like a subway map or a modern resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;
+:root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#1f2933,#eceef1);--mute:light-dark(#52606d,#a7afb9);
 --line:light-dark(#e4e7eb,#262c35);--panel:light-dark(#f5f7fa,#161b22);
 --cob:light-dark(#1e3a8a,#122a9e);--tint:light-dark(#eef3ff,#121a2b);--sky:#9db8f2;--red:#1e3a8a;--blue:light-dark(#1e40af,#7fa6ff);--amber:#2f6fde;--green:#1e40af;--black:light-dark(#1f2933,#eceef1)}
@@ -62,8 +63,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;font-weight:700;text-decoration:none;border:2px solid var(--blue);color:var(--blue);transition:transform .2s,background .2s,color .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn.main{background:var(--blue);color:#fff}
-.btn:not(.main):hover{background:var(--blue);color:#fff}
+.btn.main{background:var(--blue);color:light-dark(#fff,#0e1116)}
+.btn:not(.main):hover{background:var(--blue);color:light-dark(#fff,#0e1116)}
 .btn:focus-visible{outline-color:var(--amber)}
 .map svg{width:100%;height:auto;min-width:540px;display:block}
 .map text{font-family:Figtree,system-ui,sans-serif;font-size:13px;fill:#fff;font-weight:500}
@@ -109,12 +110,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .xp-row small b{color:var(--ink);font-weight:700}
 .cap{font-size:13px;color:var(--mute);margin-top:6px}
 /* data-flow graphic in the MES specialist card */
-.xflow{grid-column:1/-1;padding:16px 14px 12px;border-radius:22px;background:#fbfcff radial-gradient(rgba(30,58,138,.13) 1px,transparent 1.3px) 0 0/16px 16px;border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(30,58,138,.35)}
+.xflow{grid-column:1/-1;padding:16px 14px 12px;border-radius:22px;background:light-dark(#fbfcff,#0f1520) radial-gradient(light-dark(rgba(30,58,138,.13),rgba(157,184,242,.12)) 1px,transparent 1.3px) 0 0/16px 16px;border:1px solid var(--line);box-shadow:0 10px 24px -18px rgba(30,58,138,.35)}
 .xflow svg{display:block;width:100%;height:auto}
-.xflow text{font-family:Figtree,system-ui,sans-serif;fill:#1f2933}
+.xflow text{font-family:Figtree,system-ui,sans-serif;fill:var(--ink)}
 .xflow .lbl{font-size:13px;font-weight:700}
-.xflow .sub{font-size:11px;font-weight:600;fill:#1e3a8a}
-.xflow .node{fill:#fff;stroke:#d5dcf7;stroke-width:1.5;filter:drop-shadow(0 4px 8px rgba(30,58,138,.1))}
+.xflow .sub{font-size:11px;font-weight:600;fill:light-dark(#1e3a8a,#9db8f2)}
+.xflow .ring{stroke:light-dark(rgba(30,58,138,.14),rgba(157,184,242,.2))}
+.xflow marker path{fill:light-dark(#1e3a8a,#9db8f2)}
+.xflow .node{fill:light-dark(#fff,#161d2b);stroke:light-dark(#d5dcf7,#33405c);stroke-width:1.5;filter:drop-shadow(0 4px 8px rgba(30,58,138,.1))}
 .xflow .me{fill:rgba(47,111,222,.16);stroke:var(--amber);stroke-width:2.5}
 .xflow .wire{stroke:#8fa2f0;stroke-width:2.5;stroke-linecap:round;fill:none}
 .xflow .wire.two{marker-start:url(#arr)}
@@ -125,11 +128,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .xflow .hot{cursor:pointer;outline:none;transition:opacity .25s}
 .xflow svg:hover .hot:not(:hover):not(.on),.xflow svg.sel .hot:not(.on){opacity:.45}
 
-.xflow .hot.on .node,.xflow .hot:hover .node{stroke:#1e3a8a;stroke-width:2.5}
-.xinfo{margin-top:10px;min-height:74px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:14px;line-height:1.45}
-.xinfo b{display:block;color:#1e3a8a;font-size:15px;margin-bottom:2px}
+.xflow .hot.on .node,.xflow .hot:hover .node{stroke:light-dark(#1e3a8a,#7fa6ff);stroke-width:2.5}
+.xinfo{margin-top:10px;min-height:74px;padding:12px 14px;border-radius:14px;background:light-dark(#fff,#161b22);border:1px solid var(--line);font-size:14px;line-height:1.45}
+.xinfo b{display:block;color:light-dark(#1e3a8a,#9db8f2);font-size:15px;margin-bottom:2px}
 .xinfo .t{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.xinfo .t i{font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#eef3ff;color:#1e3a8a}
+.xinfo .t i{font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:light-dark(#eef3ff,#1b2540);color:light-dark(#1e3a8a,#c9d7ff)}
 @media(prefers-reduced-motion:reduce){.xflow .pkt{display:none}}
 /* light 3D for the MES specialist card */
 
@@ -295,7 +298,7 @@ nav b small{display:none}
  .kebab span{display:block;width:5px;height:5px;border-radius:50%;background:var(--blue);transition:transform .25s}
  .kebab:active{transform:scale(.94)}
  .kebab[aria-expanded="true"]{background:var(--blue)}
- .kebab[aria-expanded="true"] span{background:#fff}
+ .kebab[aria-expanded="true"] span{background:light-dark(#fff,#0e1116)}
  nav .scroll{display:block;position:absolute;left:12px;right:12px;top:calc(100% + 8px);background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 48px -20px rgba(15,23,42,.45);padding:8px;z-index:10;opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
  nav.open .scroll{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .2s,transform .2s}
  nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -348,7 +351,7 @@ nav b small{display:none}
      <defs>
       <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a8a"/></marker>
      </defs>
-     <circle cx="280" cy="190" r="150" fill="none" stroke="rgba(30,58,138,.14)" stroke-width="1.5" stroke-dasharray="3 7"/>
+     <circle class="ring" cx="280" cy="190" r="150" fill="none" stroke="rgba(30,58,138,.14)" stroke-width="1.5" stroke-dasharray="3 7"/>
      <path class="wire two" d="M178 88L224 132"/><path class="wire" d="M148 190H204"/><path class="wire two" d="M224 248L178 292"/><path class="wire two" d="M336 132L382 88"/><path class="wire" d="M356 190H412"/><path class="wire two" d="M336 248L382 292"/>
      <g class="hot" data-k="plc" tabindex="0" role="button" aria-label="Machines and PLC"><rect class="node" x="15" y="34" width="160" height="76" rx="14"/><text class="lbl" x="95" y="58" text-anchor="middle">Machines and PLC</text><text class="sub" x="95" y="76" text-anchor="middle">Modbus TCP/IP · Siemens S7</text><text class="sub" x="95" y="93" text-anchor="middle">EasyModbus · S7.Net</text></g>
      <g class="hot" data-k="opc" tabindex="0" role="button" aria-label="OPC Server"><rect class="node" x="5" y="152" width="140" height="76" rx="14"/><text class="lbl" x="75" y="176" text-anchor="middle">OPC Server</text><text class="sub" x="75" y="194" text-anchor="middle">Live tags · status</text><text class="sub" x="75" y="211" text-anchor="middle">Multithreading</text></g>
@@ -630,7 +633,6 @@ nav b small{display:none}
    <div class="ph done"><b>Phone</b><a href="tel:+917387382182">+91 73873 82182</a></div>
    <div class="ph done"><b>LinkedIn</b><a href="https://www.linkedin.com/in/sachin-zambre-1ba003215" target="_blank" rel="noopener">linkedin.com/in/sachin-zambre-1ba003215</a></div>
   </div>
-  <p class="note">Dashed boxes are placeholders to fill in.</p>
   <p class="note">Based in Pune, India.</p>
  </div>
 </div></section>
