@@ -136,15 +136,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .xinfo .t i{font-style:normal;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:light-dark(#eef3ff,#1b2540);color:light-dark(#1e3a8a,#c9d7ff)}
 @media(prefers-reduced-motion:reduce){.xflow .pkt{display:none}}
 /* phones: stack the diagram so its text stays readable */
+.xgrid{display:none}
 @media(max-width:560px){
- .xflow .wire,.xflow .ring{display:none}
- .xflow .hot[data-k=mes]{transform:translate(-110px,-80px)}
- .xflow .hot[data-k=plc]{transform:translate(-10px,196px)}
- .xflow .hot[data-k=erp]{transform:translate(-210px,196px)}
- .xflow .hot[data-k=opc]{transform:translate(10px,178px)}
- .xflow .hot[data-k=dash]{transform:translate(-230px,178px)}
- .xflow .hot[data-k=db]{transform:translate(-10px,158px)}
- .xflow .hot[data-k=msg]{transform:translate(-210px,158px)}
+ .xp{padding:12px}
+ .xflow{padding:10px}
+ .xflow svg{display:none}
+ .xgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .xcard{font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 8px;text-align:center;border-radius:14px;border:1.5px solid light-dark(#d5dcf7,#33405c);background:light-dark(#fff,#161d2b);color:var(--ink);cursor:pointer;box-shadow:0 4px 8px rgba(30,58,138,.08);transition:border-color .2s,opacity .2s}
+ .xcard b{font-size:15px;font-weight:700;line-height:1.2}
+ .xcard span{font-size:12.5px;font-weight:600;line-height:1.3;color:light-dark(#1e3a8a,#9db8f2)}
+ .xcard.on{border-color:light-dark(#1e3a8a,#7fa6ff);box-shadow:0 0 0 1px light-dark(#1e3a8a,#7fa6ff)}
+ .xcard:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ .xgrid.sel .xcard:not(.on){opacity:.5}
+ .xcard[data-k=mes]{grid-column:1/-1;padding:16px 12px;background:#1e3a8a;border-color:var(--amber);color:#fff}
+ .xcard[data-k=mes] b{font-size:24px;font-weight:800}
+ .xcard[data-k=mes] span{font-size:13px;color:#fff}
 }
 /* light 3D for the MES specialist card */
 
@@ -712,9 +718,15 @@ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefau
 g.addEventListener('mouseleave',()=>{const s=hs.find(h=>h.classList.contains('on'));s?show(s):box.innerHTML=def;});});}}
 </script>
 <script>
-(()=>{const s=document.querySelector('.xflow svg');if(!s)return;const m=matchMedia('(max-width:560px)');
-const f=()=>s.setAttribute('viewBox',m.matches?'0 0 340 520':'0 0 560 380');f();
-m.addEventListener?m.addEventListener('change',f):m.addListener(f);})();
+(()=>{const x=document.querySelector('.xflow'),s=x&&x.querySelector('svg');if(!s)return;
+const g=document.createElement('div');g.className='xgrid';
+const order=['mes','plc','erp','opc','dash','db','msg'],cards=[];
+order.forEach(k=>{const h=s.querySelector('.hot[data-k='+k+']');if(!h)return;const t=[...h.querySelectorAll('text')].map(e=>e.textContent);
+const b=document.createElement('button');b.type='button';b.className='xcard';b.dataset.k=k;b.setAttribute('aria-pressed','false');
+const l=document.createElement('b');l.textContent=t[0];b.append(l);t.slice(1).forEach(v=>{const sp=document.createElement('span');sp.textContent=v;b.append(sp)});
+b.addEventListener('click',()=>{h.dispatchEvent(new MouseEvent('click',{bubbles:true}));sync()});cards.push([b,h]);g.append(b)});
+const sync=()=>{let any=false;cards.forEach(([b,h])=>{const on=h.classList.contains('on');any=any||on;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});g.classList.toggle('sel',any)};
+s.after(g);})();
 </script>
 <script>
 (()=>{const n=document.querySelector('nav'),k=n.querySelector('.burger');
