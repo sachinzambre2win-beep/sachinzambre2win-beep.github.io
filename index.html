@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Sachin Zambre portfolio</title>
-<meta name="claude:search" content="A personal developer portfolio website for a backend .NET developer who specialises in manufacturing execution systems (MES). It opens with a metro-map style illustration of the skill stack, then covers MES expertise, PLC communication, skills, an experience timeline, education and contact details. A bold cobalt-blue hero with an animated transit-line map, white sections and amber, red and green accents, like a subway map or a modern resume site.">
+<meta name="claude:search" content="A personal developer portfolio website for a backend .NET developer who specializes in manufacturing execution systems (MES). It opens with a metro-map style illustration of the skill stack, then covers MES expertise, PLC communication, skills, an experience timeline, education and contact details. A bold cobalt-blue hero with an animated transit-line map, white sections and amber, red and green accents, like a subway map or a modern resume site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
@@ -372,7 +372,7 @@ nav b small{display:none}
 <header class="band hero"><div class="wrap">
  <div>
   <h1>Sachin Zambre</h1>
-  <p class="role">Backend .NET developer <span>specialising in MES</span></p>
+  <p class="role">Backend .NET developer <span>specializing in MES</span></p>
   <p class="lede" style="font-size:20px;color:var(--ink);font-weight:600">I build MES backends that carry machine data from the PLC on the shop floor through to the ERP.</p>
   <p class="lede">Production flow and traceability, quality and SPC, live dashboards, and the client work that keeps a plant's MES running.</p>
   <div class="facts">
@@ -513,7 +513,7 @@ nav b small{display:none}
    <ul>
     <li>Live MES dashboards across zones: warming, priming, curing, encapsulation, bending, sealing, rework and firewall</li>
     <li>Dashboards shown through the MES application, which reads the data from SQL Server stored procedures</li>
-    <li>Status colours so each trolley's state reads at a glance</li>
+    <li>Status colors so each trolley's state reads at a glance</li>
    </ul>
    <div class="tags"><span>SQL Server</span><span>Stored procedures</span></div>
   </div>
@@ -576,7 +576,7 @@ nav b small{display:none}
   <div class="proj" style="--c:var(--amber)">
    <div class="k">MES</div><h3>Golde MES</h3>
    <ul>
-    <li>Digitised shop-floor operations across eight production zones, from Warming to Firewall, with <b>24 machines on live data</b></li>
+    <li>Digitized shop-floor operations across eight production zones, from Warming to Firewall, with <b>24 machines on live data</b></li>
     <li>Backend services for real-time production flow, trolley movement and barcode validation</li>
     <li>Machines and PLCs integrated over Modbus TCP/IP, Siemens S7 and OPC Server</li>
     <li>FIFO logic, production planning, alarms and end-to-end traceability</li>
@@ -693,7 +693,7 @@ nav b small{display:none}
 {
  const lines=[
   ['Backend','C# and .NET','var(--red)',['C#','.NET Core','ASP.NET Core','ASP.NET MVC','.NET Framework','Web API','REST APIs','Entity Framework','ADO.NET','LINQ','Multithreading','JWT auth','Microservices']],
-  ['Data','Design, tuning, messaging','var(--blue)',['SQL Server','Oracle','Stored procedures','Query optimisation','Database design','Redis','RabbitMQ']],
+  ['Data','Design, tuning, messaging','var(--blue)',['SQL Server','Oracle','Stored procedures','Query optimization','Database design','Redis','RabbitMQ']],
   ['Shop floor','MES, machines, quality','var(--amber)',['PLC integration','Modbus TCP/IP','EasyModbus','Siemens S7 (S7.Net)','OPC Server','SPC','QDAS','ERP integrations']],
   ['Inspection','Ballooning and Railways projects','var(--amber)',['E-Plan']],
   ['Frontend','For dashboards and apps','var(--black)',['JavaScript','HTML','CSS','Angular','React','jQuery','Bootstrap']],
@@ -721,7 +721,7 @@ plc:["Machines and PLC","Two-way signals between MES and PLCs over Modbus TCP/IP
 opc:["OPC Server","Live machine status, parameter tracking and production data capture on the shop floor through OPC tags.",["OPC Server","Multithreading","C#"]],
 db:["Database","SQL Server design, stored procedures and query tuning at Kneo, large-scale inspection records for Railways, and Oracle queries for Hydra MES at Capgemini.",["SQL Server","Oracle","Stored procedures","Query tuning"]],
 erp:["ERP · Jayshree MES","Only Jayshree MES talked to the ERP. The production plan came in from the ERP, MES built a plan for each line, each successful cycle's data went back, and every station's QC data was sent once the plan was complete.",["REST APIs","Background jobs","Plan in","Cycle and QC data out"]],
-dash:["Zone dashboards","Live zone dashboards across the 8 zones at Golde MES, shown through the MES application. MES reads the data from SQL Server stored procedures behind it, and status colours show each trolley's state at a glance.",["MES application","Stored procedures","SQL Server"]],
+dash:["Zone dashboards","Live zone dashboards across the 8 zones at Golde MES, shown through the MES application. MES reads the data from SQL Server stored procedures behind it, and status colors show each trolley's state at a glance.",["MES application","Stored procedures","SQL Server"]],
 msg:["Messaging","Asynchronous system design with Redis and RabbitMQ queues.",["Redis","RabbitMQ","Async queues"]],
 mes:["MES core","Every scan is checked for station sequence, FIFO order and duplicates, alarms are raised on errors, and each move is traceable end to end. Golde MES was a fully in-house MES across 8 zones; Jayshree MES ran 14 lines with unique cycle numbers and parent and child parts; Hydra MES for TE Connectivity at Capgemini.",["C#",".NET Core","ASP.NET Core","FIFO","Traceability"]]};
 const box=document.querySelector('.xinfo'),svg=document.querySelector('.xflow svg'),def=box&&box.innerHTML;
