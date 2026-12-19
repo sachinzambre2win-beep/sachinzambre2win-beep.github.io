@@ -29,7 +29,7 @@ li{margin:2px 0}
 .skills{display:grid;grid-template-columns:130px 1fr;gap:3px 12px}
 .skills b{font-weight:600}
 p{margin:0 0 6px}
-@media print{:root{color-scheme:light}body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}.job,.proj{break-inside:avoid}}
+@media print{:root{color-scheme:light}body{background:#fff}.bar{display:none}.sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}.proj{break-inside:avoid}.job .row,.job .row+*{break-after:avoid}.job li{break-inside:avoid}}
 @media(max-width:600px){.bar{padding:0 12px}.sheet{padding:22px 18px;margin:12px}.skills{grid-template-columns:1fr}.row{flex-wrap:wrap}}
 </style>
 </head>
@@ -45,13 +45,14 @@ p{margin:0 0 6px}
 
  <h2>Skills</h2>
  <div class="skills">
-  <b>Backend</b><span>C#, ASP.NET Core, MVC, Web API, REST APIs, Entity Framework, LINQ, Multithreading, C++, Java</span>
+  <b>Backend</b><span>C#, ASP.NET Core, MVC, Web API, REST APIs, Entity Framework, ADO.NET, LINQ, Multithreading, JWT auth, Microservices</span>
   <b>Data</b><span>SQL Server, Oracle, Stored procedures, Query optimization, Redis, RabbitMQ</span>
-  <b>Shop floor</b><span>MES, PLC integration, Modbus TCP/IP, Siemens S7 (S7.Net), OPC Server, SPC, QDAS</span>
+  <b>Shop floor</b><span>MES, PLC integration, Modbus TCP/IP, EasyModbus, Siemens S7 (S7.Net), OPC Server, SPC, QDAS</span>
   <b>Inspection</b><span>E-Plan (Ballooning and Railways projects)</span>
-  <b>Frontend</b><span>HTML, CSS, JavaScript, React, Bootstrap</span>
-  <b>Tools</b><span>Docker, Nginx, IIS Server, GitHub, Visual Studio, ChatGPT, Gemini, Bolt</span>
+  <b>Frontend</b><span>HTML, CSS, JavaScript, Angular, React, jQuery, Bootstrap</span>
+  <b>Tools</b><span>Docker, Nginx, IIS Server, GitHub, Visual Studio, Postman, Azure (basic), ChatGPT, Gemini, Bolt</span>
   <b>Practice</b><span>Agile (Scrum), SDLC, Object-Oriented Design</span>
+  <b>Academic</b><span>C++, Java</span>
  </div>
 
  <h2>Experience</h2>

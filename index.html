@@ -225,6 +225,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .stops span{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 15px 0 9px;border-radius:19px;border:2px solid var(--c);font-weight:600;font-size:15px;background:var(--bg);transition:background .2s,color .2s,transform .2s}
 .stops span:hover{transform:translateY(-2px)}
 .stops span::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.sline.acad{margin-top:6px;padding-top:24px;border-top:1px dashed color-mix(in srgb,var(--mute) 45%,transparent)}
+.sline.acad h3{font-size:15px}
+.sline.acad .stops span{min-height:30px;font-size:13px;font-weight:500;padding:0 12px 0 8px}
+.sline.acad .stops span::before{width:9px;height:9px}
 
 /* experience */
 .exp{background:var(--tint);color:var(--ink);position:relative;overflow:hidden}
@@ -381,7 +385,7 @@ nav b small{display:none}
    <div><strong>Pune</strong>Maharashtra, India</div>
   </div>
   <div class="btns">
-   <a class="btn main" href="resume.html">Download resume</a>
+   <a class="btn main" href="resume.html">View resume</a>
    <a class="btn" href="#mes">See my MES work</a>
    <a class="btn" href="#contact">Get in touch</a>
    <a class="btn" href="https://www.linkedin.com/in/sachin-zambre-1ba003215" target="_blank" rel="noopener">LinkedIn</a>
@@ -711,7 +715,7 @@ nav b small{display:none}
  document.querySelectorAll('[data-from]').forEach(el=>{const [fy,fm]=el.dataset.from.split('-').map(Number);const t=(now.getFullYear()-fy)*12+now.getMonth()+1-fm+1;if(t<1)return;const y=Math.floor(t/12),m=t%12;el.textContent=[y?y+(y>1?' yrs':' yr'):'',m?m+(m>1?' mos':' mo'):''].filter(Boolean).join(' ');});
  const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  document.getElementById('lines').innerHTML=lines.map(([n,s,c,items])=>
-  `<div class="sline" style="--c:${c}"><h3>${esc(n)}<small>${esc(s)}</small></h3><div class="stops">${items.map(i=>`<span>${esc(i)}</span>`).join('')}</div></div>`).join('');
+  `<div class="sline${n==='Academic'?' acad':''}" style="--c:${c}"><h3>${esc(n)}<small>${esc(s)}</small></h3><div class="stops">${items.map(i=>`<span>${esc(i)}</span>`).join('')}</div></div>`).join('');
 }
 </script>
 <script>
