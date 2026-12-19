@@ -361,8 +361,8 @@ nav b small{display:none}
  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlist"><span></span></button>
  <div class="scroll" id="navlist"><ul>
   <li><a href="#mes">MES</a></li>
-  <li><a href="#projects">Projects</a></li>
   <li><a href="#skills">Skills</a></li>
+  <li><a href="#projects">Projects</a></li>
   <li><a href="#experience">Experience</a></li>
   <li><a href="#education">Education</a></li>
   <li><a href="#contact">Contact</a></li>
@@ -553,7 +553,13 @@ nav b small{display:none}
  </div>
 </div></section>
 
-<section id="projects" class="band" style="background:var(--panel)"><div class="wrap">
+<section id="skills" class="band" style="background:var(--panel)"><div class="wrap">
+ <h2>Skills</h2>
+ <p class="lede">Grouped the way I use them, each line with the tools I work with every day.</p>
+ <div class="lines" id="lines"></div>
+</div></section>
+
+<section id="projects" class="band"><div class="wrap">
  <h2>Projects</h2>
  <p class="lede">MES projects first, then inspection projects for rail and automotive.</p>
  <div class="projs">
@@ -625,12 +631,6 @@ nav b small{display:none}
  </div>
 </div></section>
 
-<section id="skills" class="band"><div class="wrap">
- <h2>Skills</h2>
- <p class="lede">Grouped the way I use them, each line with the tools I work with every day.</p>
- <div class="lines" id="lines"></div>
-</div></section>
-
 <section id="experience" class="band exp"><div class="wrap">
  <h2>Experience</h2>
  <p class="lede">From logistics software to the factory floor: each move took me closer to MES.</p>
@@ -692,13 +692,12 @@ nav b small{display:none}
 <script>
 {
  const lines=[
-  ['Backend','C# and .NET','var(--red)',['C#','.NET Core','ASP.NET Core','ASP.NET MVC','.NET Framework','Web API','REST APIs','Entity Framework','ADO.NET','LINQ','Blazor','Multithreading','JWT auth','Microservices']],
+  ['Backend','C# and .NET','var(--red)',['C#','.NET Core','ASP.NET Core','ASP.NET MVC','.NET Framework','Web API','Entity Framework','ADO.NET','LINQ','Blazor','Multithreading','JWT auth','Microservices']],
   ['Data','Design, tuning, messaging','var(--blue)',['SQL Server','Oracle','Stored procedures','Query optimisation','Database design','Redis','RabbitMQ']],
   ['Shop floor','MES, machines, quality','var(--amber)',['PLC integration','Modbus TCP/IP','EasyModbus','Siemens S7 (S7.Net)','OPC Server','SPC','QDAS','E-Plan','ERP integrations']],
-  ['Frontend','For dashboards and apps','var(--black)',['JavaScript','HTML','CSS','Angular','React','jQuery','Bootstrap']],
+  ['Frontend','For dashboards and apps','var(--black)',['JavaScript','HTML','CSS','Angular','React']],
   ['Tools','Build and run','var(--green)',['Docker','Nginx','IIS','GitHub','Visual Studio','Postman','Azure (basic)']],
-  ['AI tools','Assistants','var(--blue)',['ChatGPT','Gemini','Bolt']],
-  ['Also','Languages and practice','var(--mute)',['C++','Java','Agile (Scrum)','SDLC','Object-oriented design']]
+  ['Also','Practice','var(--mute)',['Agile (Scrum)','SDLC','Object-oriented design']]
  ];
  const since=new Date(2022,7,1),now=new Date();
  let yrs=now.getFullYear()-since.getFullYear();if(now.getMonth()<since.getMonth())yrs--;
