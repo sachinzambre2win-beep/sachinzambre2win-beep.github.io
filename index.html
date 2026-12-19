@@ -718,7 +718,7 @@ opc:["OPC Server","Live machine status, parameter tracking and production data c
 db:["Database","SQL Server design, stored procedures and query tuning at Kneo, large-scale inspection records for Railways, and Oracle queries for Hydra MES at Capgemini.",["SQL Server","Oracle","Stored procedures","Query tuning"]],
 erp:["ERP · Jayshree MES","Only Jayshree MES talked to the ERP. The production plan came in from the ERP, MES built a plan for each line, each successful cycle's data went back, and every station's QC data was sent once the plan was complete.",["REST APIs","Background jobs","Plan in","Cycle and QC data out"]],
 dash:["Zone dashboards","Live zone dashboards across the 8 zones at Golde MES, shown through the MES application. MES reads the data from SQL Server stored procedures behind it, and status colours show each trolley's state at a glance.",["MES application","Stored procedures","SQL Server"]],
-msg:["Messaging","Asynchronous design with Redis and RabbitMQ queues between MES services.",["Redis","RabbitMQ","Async queues"]],
+msg:["Messaging","Asynchronous system design with Redis and RabbitMQ queues.",["Redis","RabbitMQ","Async queues"]],
 mes:["MES core","Every scan is checked for station sequence, FIFO order and duplicates, alarms are raised on errors, and each move is traceable end to end. Golde MES was a fully in-house MES across 8 zones; Jayshree MES ran 14 lines with unique cycle numbers and parent and child parts; Hydra MES for TE Connectivity at Capgemini.",["C#",".NET Core","ASP.NET Core","FIFO","Traceability"]]};
 const box=document.querySelector('.xinfo'),svg=document.querySelector('.xflow svg'),def=box&&box.innerHTML;
 if(box){const hs=[...document.querySelectorAll('.xflow .hot')];
