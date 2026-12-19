@@ -126,6 +126,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .xflow .pkt{fill:var(--amber);filter:drop-shadow(0 0 4px rgba(47,111,222,.9))}
 .xflow .bracket{fill:none;stroke:var(--amber);stroke-width:2;stroke-dasharray:4 4}
 .xflow .tag{font-size:11px;font-weight:800;fill:var(--amber)}
+.xflow .band{fill:light-dark(rgba(30,58,138,.035),rgba(157,184,242,.05));stroke:light-dark(rgba(30,58,138,.12),rgba(157,184,242,.14));stroke-dasharray:4 5}
+.xflow .bl{font-size:10px;font-weight:800;letter-spacing:.08em;fill:light-dark(#5b6b8f,#8b9bbf)}
+.xflow .pl rect{fill:light-dark(#eef3ff,#1b2540);stroke:light-dark(#b9c8f2,#3a4d7a)}
+.xflow .pl text{font-size:10.5px;font-weight:800;fill:light-dark(#1e3a8a,#c9d7ff)}
+.xflow .wire.jay{stroke-dasharray:6 5}
+.xflow .mesc{fill:#1e3a8a;stroke:var(--amber);stroke-width:2.5;filter:drop-shadow(0 8px 16px rgba(30,58,138,.3))}
+.xflow .hot[data-k=mes] text{fill:#fff}
+.xflow .hot[data-k=mes] .sub{fill:rgba(255,255,255,.88)}
+.xflow .hot.on .mesc,.xflow .hot[data-k=mes]:hover .mesc{stroke-width:4}
 .xflow .hot{cursor:pointer;outline:none;transition:opacity .25s}
 .xflow svg:hover .hot:not(:hover):not(.on),.xflow svg.sel .hot:not(.on){opacity:.45}
 
@@ -148,47 +157,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
  .xcard.on{border-color:light-dark(#1e3a8a,#7fa6ff);box-shadow:0 0 0 1px light-dark(#1e3a8a,#7fa6ff)}
  .xcard:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
  .xgrid.sel .xcard:not(.on){opacity:.5}
+ .xcard:last-child:nth-child(even){grid-column:1/-1}
  .xcard[data-k=mes]{grid-column:1/-1;padding:16px 12px;background:#1e3a8a;border-color:var(--amber);color:#fff}
  .xcard[data-k=mes] b{font-size:24px;font-weight:800}
  .xcard[data-k=mes] span{font-size:13px;color:#fff}
 }
-/* MES communication flow */
-.cflow{margin-top:44px;padding:26px;border-radius:24px;border:1px solid var(--line);background:var(--panel)}
-.cflow h3{font-size:24px;color:var(--ink)}
-.cflow .cf-lede{margin:6px 0 0;color:var(--mute);font-size:16px;max-width:62ch}
-.cf-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
-.cf-tab{font:inherit;text-align:left;font-size:15px;font-weight:700;padding:10px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
-.cf-tab small{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
-.cf-tab:hover{border-color:var(--blue)}
-.cf-tab[aria-selected=true]{background:var(--cob);border-color:var(--cob);color:#fff}
-.cf-tab[aria-selected=true] small{color:rgba(255,255,255,.85)}
-.cf-tab:focus-visible,.cf-panel:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-.cf-panel{border-radius:16px}
-.cf-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px}
-.cf-steps li{position:relative;display:flex;flex-direction:column;gap:7px;padding:16px;border-radius:16px;background:var(--bg);border:1.5px solid var(--line);transition:border-color .3s,box-shadow .3s,transform .3s}
-.cf-steps li.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent);transform:translateY(-2px)}
-.cf-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.cf-n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:800;color:var(--blue);background:var(--tint);border:1.5px solid var(--blue);transition:background .3s,color .3s}
-.cf-steps li.on .cf-n{background:var(--blue);color:var(--bg)}
-.cf-via{font-size:12px;font-weight:700;line-height:1.3;padding:3px 9px;border-radius:999px;background:var(--tint);color:light-dark(#1e3a8a,#c9d7ff);border:1px solid color-mix(in srgb,var(--blue) 30%,transparent)}
-.cf-steps b{font-size:16px;line-height:1.25;color:var(--ink)}
-.cf-steps p{margin:0;font-size:14px;line-height:1.45;color:var(--mute)}
-.cf-arrow{position:absolute;left:-31px;top:50%;width:28px;height:2px;background:var(--blue);opacity:.75}
-.cf-arrow::after{content:"";position:absolute;right:-2px;top:-5px;border-style:solid;border-width:6px 0 6px 8px;border-color:transparent transparent transparent var(--blue)}
-.cf-arrow i{position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);opacity:0}
-.cf-steps li.on .cf-arrow i{animation:cfx .9s ease-in-out}
-@keyframes cfx{0%{left:-4px;opacity:1}100%{left:22px;opacity:0}}
-@keyframes cfy{0%{top:-4px;opacity:1}100%{top:18px;opacity:0}}
-.cf-note{margin:16px 0 0;font-size:13px;color:var(--mute)}
-@media(max-width:1000px){
- .cf-steps{grid-template-columns:minmax(0,1fr);gap:30px}
- .cf-arrow{left:30px;top:-28px;width:2px;height:24px}
- .cf-arrow::after{right:auto;left:-5px;top:auto;bottom:-2px;border-width:8px 6px 0 6px;border-color:var(--blue) transparent transparent transparent}
- .cf-arrow i{left:-4px;top:-4px}
- .cf-steps li.on .cf-arrow i{animation-name:cfy}
-}
-@media(max-width:560px){.cflow{padding:16px;margin-top:32px}.cflow h3{font-size:21px}.cf-tab{flex:1 1 100%}}
-@media(prefers-reduced-motion:reduce){.cf-steps li,.cf-n{transition:none}.cf-steps li.on{transform:none}.cf-arrow i{display:none}}
 /* light 3D for the MES specialist card */
 
 .xp{transform:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(30,58,138,.06),0 40px 80px -40px rgba(30,58,138,.38)}
@@ -417,27 +390,29 @@ nav b small{display:none}
  <div class="map">
   <div class="xp" aria-label="Where my expertise comes from">
    <div class="xp-head"><span class="hubm">MES</span><div><strong>MES specialist</strong><small><span data-yrs>4</span>+ years · from the PLC on the machine to the ERP in the office</small></div></div>
-   <div class="xflow" role="img" aria-label="MES system design with MES at the centre: machines and PLCs exchange signals with MES in both directions over Modbus TCP/IP and Siemens S7, OPC Server links the shop floor, ERP syncs production plans, SQL Server and Oracle store data, Redis and RabbitMQ carry messages, and live dashboards show the zones. The MES core is built in C#, .NET Core and ASP.NET Core.">
-    <svg viewBox="0 0 560 380">
+   <div class="xflow" role="img" aria-label="MES system design in three layers. Shop floor: barcode stations, machines and PLCs over Modbus TCP/IP and Siemens S7, and OPC Server feed the MES core. MES core and data: C#, .NET Core and ASP.NET Core validate sequence, FIFO and duplicate scans, store data in SQL Server and Oracle, and use Redis and RabbitMQ queues. Enterprise and visibility: zone dashboards served by stored procedures, and an ERP link over REST API on Jayshree MES only.">
+    <svg viewBox="0 0 640 404">
      <defs>
       <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1e3a8a"/></marker>
      </defs>
-     <circle class="ring" cx="280" cy="190" r="150" fill="none" stroke="rgba(30,58,138,.14)" stroke-width="1.5" stroke-dasharray="3 7"/>
-     <path class="wire two" d="M178 88L224 132"/><path class="wire" d="M148 190H204"/><path class="wire two" d="M224 248L178 292"/><path class="wire two" d="M336 132L382 88"/><path class="wire" d="M356 190H412"/><path class="wire two" d="M336 248L382 292"/>
-     <g class="hot" data-k="plc" tabindex="0" role="button" aria-label="Machines and PLC"><rect class="node" x="15" y="34" width="160" height="76" rx="14"/><text class="lbl" x="95" y="58" text-anchor="middle">Machines and PLC</text><text class="sub" x="95" y="76" text-anchor="middle">Modbus TCP/IP · Siemens S7</text><text class="sub" x="95" y="93" text-anchor="middle">EasyModbus · S7.Net</text></g>
-     <g class="hot" data-k="opc" tabindex="0" role="button" aria-label="OPC Server"><rect class="node" x="5" y="152" width="140" height="76" rx="14"/><text class="lbl" x="75" y="176" text-anchor="middle">OPC Server</text><text class="sub" x="75" y="194" text-anchor="middle">Live tags · status</text><text class="sub" x="75" y="211" text-anchor="middle">Multithreading</text></g>
-     <g class="hot" data-k="db" tabindex="0" role="button" aria-label="Database"><rect class="node" x="15" y="272" width="160" height="76" rx="14"/><text class="lbl" x="95" y="296" text-anchor="middle">Database</text><text class="sub" x="95" y="314" text-anchor="middle">SQL Server · Oracle</text><text class="sub" x="95" y="331" text-anchor="middle">Stored procs · Query tuning</text></g>
-     <g class="hot" data-k="erp" tabindex="0" role="button" aria-label="ERP"><rect class="node" x="385" y="34" width="160" height="76" rx="14"/><text class="lbl" x="465" y="58" text-anchor="middle">ERP</text><text class="sub" x="465" y="76" text-anchor="middle">Plan sync · REST APIs</text><text class="sub" x="465" y="93" text-anchor="middle">Background jobs · JWT</text></g>
-     <g class="hot" data-k="dash" tabindex="0" role="button" aria-label="Dashboards"><rect class="node" x="415" y="152" width="140" height="76" rx="14"/><text class="lbl" x="485" y="176" text-anchor="middle">Dashboards</text><text class="sub" x="485" y="194" text-anchor="middle">Zones · QC · SPC</text><text class="sub" x="485" y="211" text-anchor="middle">QDAS · E-Plan</text></g>
-     <g class="hot" data-k="msg" tabindex="0" role="button" aria-label="Messaging and deploy"><rect class="node" x="385" y="272" width="160" height="76" rx="14"/><text class="lbl" x="465" y="296" text-anchor="middle">Messaging and deploy</text><text class="sub" x="465" y="314" text-anchor="middle">Redis · RabbitMQ</text><text class="sub" x="465" y="331" text-anchor="middle">Docker · Nginx · IIS</text></g>
-     <g class="hot" data-k="mes" tabindex="0" role="button" aria-label="MES core">
-     <circle cx="280" cy="190" r="82" fill="rgba(47,111,222,.2)"/>
-     <circle class="me" cx="280" cy="190" r="72" style="stroke-width:3.5;fill:#1e3a8a"/>
-     <text class="lbl" x="280" y="176" text-anchor="middle" style="font-size:24px;font-weight:800;fill:#fff">MES</text>
-     <text class="sub" x="280" y="196" text-anchor="middle" style="fill:#fff;font-size:11.5px;font-weight:700">C# · .NET Core</text>
-     <text class="sub" x="280" y="212" text-anchor="middle" style="fill:#fff;font-size:11.5px;font-weight:700">ASP.NET Core APIs</text>
-     <text class="sub" x="280" y="228" text-anchor="middle" style="fill:rgba(255,255,255,.8)">Tracking · traceability</text>
+     <g aria-hidden="true">
+      <rect class="band" x="2" y="4" width="636" height="100" rx="16"/><rect class="band" x="2" y="126" width="636" height="148" rx="16"/><rect class="band" x="2" y="296" width="636" height="104" rx="16"/>
+      <text class="bl" x="16" y="21">ENTERPRISE · VISIBILITY</text><text class="bl" x="16" y="143">MES CORE · DATA</text><text class="bl" x="16" y="313">SHOP FLOOR</text>
      </g>
+     <g aria-hidden="true">
+      <path id="w1" class="wire" d="M150 322L250 264"/><path id="w2" class="wire two" d="M320 322V266"/><path id="w3" class="wire" d="M490 322L390 264"/>
+      <path id="w4" class="wire two" d="M222 204H166"/><path id="w5" class="wire" d="M418 204H474"/><path id="w6" class="wire" d="M94 166V96"/><path id="w7" class="wire two jay" d="M380 150L462 96"/>
+      <circle class="pkt" r="4"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite"><mpath href="#w1"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="2s" begin="0.4s" repeatCount="indefinite"><mpath href="#w2"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="2s" begin="1.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w2"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="2.2s" begin="0.8s" repeatCount="indefinite"><mpath href="#w3"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="1.8s" begin="0.2s" repeatCount="indefinite"><mpath href="#w4"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="1.8s" begin="1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w4"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="1.8s" begin="0.6s" repeatCount="indefinite"><mpath href="#w5"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="2s" begin="1s" repeatCount="indefinite"><mpath href="#w6"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="2.4s" begin="0.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#w7"/></animateMotion></circle><circle class="pkt" r="4"><animateMotion dur="2.4s" begin="1.5s" repeatCount="indefinite"><mpath href="#w7"/></animateMotion></circle>
+      <g class="pl"><rect x="184" y="277" width="57" height="16" rx="8"/><text x="212" y="288.6" text-anchor="middle">Barcode</text></g><g class="pl"><rect x="258" y="277" width="124" height="16" rx="8"/><text x="320" y="288.6" text-anchor="middle">Modbus TCP/IP · S7</text></g><g class="pl"><rect x="396" y="277" width="63" height="16" rx="8"/><text x="428" y="288.6" text-anchor="middle">OPC tags</text></g><g class="pl"><rect x="178" y="196" width="32" height="16" rx="8"/><text x="194" y="207.6" text-anchor="middle">SQL</text></g><g class="pl"><rect x="424" y="196" width="44" height="16" rx="8"/><text x="446" y="207.6" text-anchor="middle">Queue</text></g><g class="pl"><rect x="50" y="107" width="87" height="16" rx="8"/><text x="94" y="118.6" text-anchor="middle">Stored procs</text></g><g class="pl"><rect x="396" y="107" width="63" height="16" rx="8"/><text x="428" y="118.6" text-anchor="middle">REST API</text></g>
+     </g>
+     <g class="hot" data-k="dash" tabindex="0" role="button" aria-label="Zone dashboards"><rect class="node" x="24" y="30" width="240" height="64" rx="14"/><text class="lbl" x="144" y="50" text-anchor="middle">Zone dashboards</text><text class="sub" x="144" y="67" text-anchor="middle">Golde MES · 8 zones</text><text class="sub" x="144" y="83" text-anchor="middle">Live status · QC · SPC</text></g>
+     <g class="hot" data-k="erp" tabindex="0" role="button" aria-label="ERP"><rect class="node" x="376" y="30" width="240" height="64" rx="14"/><text class="lbl" x="496" y="50" text-anchor="middle">ERP</text><text class="sub" x="496" y="67" text-anchor="middle">Jayshree MES only</text><text class="sub" x="496" y="83" text-anchor="middle">Plan in · cycle and QC data out</text></g>
+     <g class="hot" data-k="db" tabindex="0" role="button" aria-label="Database"><rect class="node" x="24" y="166" width="142" height="76" rx="14"/><text class="lbl" x="95" y="192" text-anchor="middle">Database</text><text class="sub" x="95" y="209" text-anchor="middle">SQL Server · Oracle</text><text class="sub" x="95" y="225" text-anchor="middle">Stored procedures</text></g>
+     <g class="hot" data-k="msg" tabindex="0" role="button" aria-label="Messaging and deploy"><rect class="node" x="474" y="166" width="142" height="76" rx="14"/><text class="lbl" x="545" y="192" text-anchor="middle">Messaging</text><text class="sub" x="545" y="209" text-anchor="middle">Redis · RabbitMQ</text><text class="sub" x="545" y="225" text-anchor="middle">Docker · Nginx · IIS</text></g>
+     <g class="hot" data-k="scan" tabindex="0" role="button" aria-label="Barcode stations"><rect class="node" x="24" y="322" width="182" height="70" rx="14"/><text class="lbl" x="115" y="345" text-anchor="middle">Barcode stations</text><text class="sub" x="115" y="362" text-anchor="middle">Trolley and part scans</text><text class="sub" x="115" y="378" text-anchor="middle">Golde · Jayshree</text></g>
+     <g class="hot" data-k="plc" tabindex="0" role="button" aria-label="Machines and PLC"><rect class="node" x="230" y="322" width="180" height="70" rx="14"/><text class="lbl" x="320" y="345" text-anchor="middle">Machines and PLC</text><text class="sub" x="320" y="362" text-anchor="middle">Status · parameters · signals</text><text class="sub" x="320" y="378" text-anchor="middle">EasyModbus · S7.Net</text></g>
+     <g class="hot" data-k="opc" tabindex="0" role="button" aria-label="OPC Server"><rect class="node" x="434" y="322" width="182" height="70" rx="14"/><text class="lbl" x="525" y="345" text-anchor="middle">OPC Server</text><text class="sub" x="525" y="362" text-anchor="middle">Live tags · status</text><text class="sub" x="525" y="378" text-anchor="middle">Multithreading</text></g>
+     <g class="hot" data-k="mes" tabindex="0" role="button" aria-label="MES core"><rect class="mesc" x="222" y="150" width="196" height="114" rx="20"/><text class="lbl" x="320" y="184" text-anchor="middle" style="font-size:21px;font-weight:800">MES core</text><text class="sub" x="320" y="205" text-anchor="middle">C# · .NET Core · ASP.NET Core</text><text class="sub" x="320" y="222" text-anchor="middle">Sequence · FIFO · duplicates</text><text class="sub" x="320" y="239" text-anchor="middle">Alarms · traceability</text></g>
     </svg>
     <div class="xinfo" aria-live="polite"><b>Tap or hover any part</b><span>to see what I built there and the tools I used.</span></div>
    </div>
@@ -573,32 +548,6 @@ nav b small{display:none}
     <li>Access and permission issues; raising deployment requests for releases</li>
    </ul>
    <div class="tags"><span>Oracle</span><span>.NET</span><span>Client interaction</span></div>
-  </div>
- </div>
- <div class="cflow" id="mes-flow">
-  <h3>How my MES systems communicate</h3>
-  <p class="cf-lede">Two flows from projects I worked on, step by step from the shop floor to the ERP. Each step shows how the data gets there.</p>
-  <div class="cf-tabs" role="tablist" aria-label="MES project">
-   <button class="cf-tab" type="button" role="tab" id="cft-golde" aria-controls="cfp-golde" aria-selected="true">Golde MES<small>8 production zones · 24 machines</small></button>
-   <button class="cf-tab" type="button" role="tab" id="cft-jay" aria-controls="cfp-jay" aria-selected="false" tabindex="-1">Jayshree MES<small>14 production lines · 19 machines</small></button>
-  </div>
-  <div class="cf-panel" role="tabpanel" id="cfp-golde" aria-labelledby="cft-golde" tabindex="0">
-  <ol class="cf-steps">
-   <li><div class="cf-top"><span class="cf-n" aria-hidden="true">1</span><span class="cf-via">Barcode scan</span></div><b>Trolley scanned</b><p>The trolley barcode is scanned at a station in one of the eight zones, from Warming to Firewall.</p></li>
-   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">2</span><span class="cf-via">Modbus TCP/IP · Siemens S7 · OPC</span></div><b>Machine data read</b><p>MES reads machine status and process parameters from the PLC, with OPC Server for live tags.</p></li>
-   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">3</span><span class="cf-via">C# · ASP.NET Core</span></div><b>Move validated</b><p>MES checks the station sequence, FIFO order and duplicate scans, and raises an alarm when something is wrong.</p></li>
-   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">4</span><span class="cf-via">SQL Server · stored procedures</span></div><b>Data saved</b><p>Each movement and its machine data are stored for end-to-end traceability.</p></li>
-   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">5</span><span class="cf-via">Stored procedures · REST API</span></div><b>Dashboards and ERP</b><p>Zone dashboards update live, and the production plan stays in sync with the ERP.</p></li>
-  </ol>
-  </div>
-  <div class="cf-panel" role="tabpanel" id="cfp-jay" aria-labelledby="cft-jay" tabindex="0" hidden>
-  <ol class="cf-steps">
-   <li><div class="cf-top"><span class="cf-n" aria-hidden="true">1</span><span class="cf-via">REST API</span></div><b>Plan from the ERP</b><p>Production plan data comes in from the ERP.</p></li>
-   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">2</span><span class="cf-via">MES · SQL Server</span></div><b>Line plans built</b><p>MES builds and activates the production plan for each line.</p></li>
-   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">3</span><span class="cf-via">Barcode scan · station logic</span></div><b>Run and validate</b><p>Parts are tracked at every station: right sequence, right station, no duplicate scans, parent and child parts in order.</p></li>
-   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">4</span><span class="cf-via">SQL Server · REST API</span></div><b>Cycle sent back</b><p>Each successful cycle gets a unique cycle number and a transaction log, and its data goes back to the ERP.</p></li>
-   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">5</span><span class="cf-via">REST API</span></div><b>Plan complete</b><p>When the plan is complete, QC and other data from every station is sent to the ERP.</p></li>
-  </ol>
   </div>
  </div>
 </div></section>
@@ -763,13 +712,14 @@ nav b small{display:none}
 </script>
 <script>
 {const D={
-plc:["Machines and PLC","Two-way signals between MES and PLCs: MES sends signals to the PLC and reads signals back. 24 machines on live data at Golde MES, and 19 machines tracked at Jayshree MES.",["Modbus TCP/IP","Siemens S7","EasyModbus","S7.Net","PLC integration"]],
-opc:["OPC Server","Live machine status, parameter tracking and production data capture on the shop floor.",["OPC Server","Multithreading","C#"]],
+scan:["Barcode stations","Trolley barcodes scanned at each station across 8 zones at Golde MES, and part scans at every station across 14 lines at Jayshree MES. Each scan starts the MES checks.",["Barcode validation","Station sequence","Duplicate scan check"]],
+plc:["Machines and PLC","Two-way signals between MES and PLCs over Modbus TCP/IP and Siemens S7: MES reads machine status and process parameters and sends signals back. 24 machines on live data at Golde MES, and 19 machines tracked at Jayshree MES.",["Modbus TCP/IP","Siemens S7","EasyModbus","S7.Net","PLC integration"]],
+opc:["OPC Server","Live machine status, parameter tracking and production data capture on the shop floor through OPC tags.",["OPC Server","Multithreading","C#"]],
 db:["Database","SQL Server design, stored procedures and query tuning at Kneo, large-scale inspection records for Railways, and Oracle queries for Hydra MES at Capgemini.",["SQL Server","Oracle","Stored procedures","Query tuning"]],
-erp:["ERP","Production plans synced between the ERP and MES through REST APIs and background jobs.",["REST APIs","Background jobs","JWT","ASP.NET Core"]],
-dash:["Dashboards","Live zone and quality views for the shop floor, and SPC systems for Railways, Ballooning and Tata Motors.",["SPC","QDAS","E-Plan"]],
+erp:["ERP · Jayshree MES","Only Jayshree MES talked to the ERP. The production plan came in from the ERP, MES built a plan for each line, each successful cycle's data went back, and every station's QC data was sent once the plan was complete.",["REST APIs","Background jobs","Plan in","Cycle and QC data out"]],
+dash:["Zone dashboards","Live zone dashboards at Golde MES, served by stored procedures, with status colours for each trolley. SPC systems for Railways, Ballooning and Tata Motors.",["Stored procedures","SPC","QDAS","E-Plan"]],
 msg:["Messaging and deploy","Asynchronous design with Redis and RabbitMQ, deployed with Docker, Nginx and IIS.",["Redis","RabbitMQ","Docker","Nginx","IIS"]],
-mes:["MES core","Golde MES across 8 production zones, Jayshree MES across 14 production lines, and Hydra MES for TE Connectivity at Capgemini: production flow, FIFO, barcode validation, alarms and end-to-end traceability.",["C#",".NET Core","ASP.NET Core","FIFO","Traceability"]]};
+mes:["MES core","Every scan is checked for station sequence, FIFO order and duplicates, alarms are raised on errors, and each move is traceable end to end. Golde MES was a fully in-house MES across 8 zones; Jayshree MES ran 14 lines with unique cycle numbers and parent and child parts; Hydra MES for TE Connectivity at Capgemini.",["C#",".NET Core","ASP.NET Core","FIFO","Traceability"]]};
 const box=document.querySelector('.xinfo'),svg=document.querySelector('.xflow svg'),def=box&&box.innerHTML;
 if(box){const hs=[...document.querySelectorAll('.xflow .hot')];
 const fit=()=>{box.style.minHeight='';let m=box.offsetHeight;const keep=box.innerHTML;Object.keys(D).forEach(k=>{const d=D[k];box.innerHTML='<b>'+d[0]+'</b><span>'+d[1]+'</span><div class="t">'+d[2].map(x=>'<i>'+x+'</i>').join('')+'</div>';m=Math.max(m,box.offsetHeight);});box.innerHTML=keep;box.style.minHeight=m+'px';};
@@ -783,7 +733,7 @@ g.addEventListener('mouseleave',()=>{const s=hs.find(h=>h.classList.contains('on
 <script>
 (()=>{const x=document.querySelector('.xflow'),s=x&&x.querySelector('svg');if(!s)return;
 const g=document.createElement('div');g.className='xgrid';
-const order=['mes','plc','erp','opc','dash','db','msg'],cards=[];
+const order=['mes','scan','plc','opc','db','msg','dash','erp'],cards=[];
 order.forEach(k=>{const h=s.querySelector('.hot[data-k='+k+']');if(!h)return;const t=[...h.querySelectorAll('text')].map(e=>e.textContent);
 const b=document.createElement('button');b.type='button';b.className='xcard';b.dataset.k=k;b.setAttribute('aria-pressed','false');
 const l=document.createElement('b');l.textContent=t[0];b.append(l);t.slice(1).forEach(v=>{const sp=document.createElement('span');sp.textContent=v;b.append(sp)});
@@ -805,21 +755,6 @@ const w=matchMedia('(max-width:900px)');const c=()=>{if(!w.matches)set(false)};w
 if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 addEventListener('load',()=>scrollTo(0,0));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});})();
-</script>
-<script>
-(()=>{const r=document.querySelector('.cflow');if(!r)return;
-const tabs=[...r.querySelectorAll('[role=tab]')],rm=matchMedia('(prefers-reduced-motion: reduce)'),hv=matchMedia('(hover:hover)');
-let i=0,t=null,hold=false,vis=true;
-const cur=()=>r.querySelector('[role=tabpanel]:not([hidden])');
-const clear=()=>r.querySelectorAll('.cf-steps li').forEach(l=>l.classList.remove('on'));
-const step=()=>{const ls=[...cur().querySelectorAll('li')];clear();ls[i%ls.length].classList.add('on');i++};
-const start=()=>{clearInterval(t);i=0;clear();if(rm.matches)return;step();t=setInterval(()=>{if(!hold&&vis)step()},1800)};
-const sel=b=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});start()};
-tabs.forEach((b,n)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',e=>{const m={ArrowRight:1,ArrowLeft:-1}[e.key];let x=null;if(m)x=tabs[(n+m+tabs.length)%tabs.length];if(e.key==='Home')x=tabs[0];if(e.key==='End')x=tabs[tabs.length-1];if(x){e.preventDefault();x.focus();sel(x)}})});
-r.addEventListener('mouseenter',()=>{if(hv.matches)hold=true});r.addEventListener('mouseleave',()=>hold=false);
-r.addEventListener('focusin',()=>hold=true);r.addEventListener('focusout',()=>hold=false);
-if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting)).observe(r);
-rm.addEventListener?rm.addEventListener('change',start):rm.addListener(start);start();})();
 </script>
 </body>
 </html>
