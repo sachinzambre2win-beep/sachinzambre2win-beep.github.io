@@ -94,6 +94,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .xp-route li.now::before{background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 35%,transparent)}
 .xp-route em{display:block;font-style:normal;font-weight:800;color:color-mix(in srgb,var(--c) 75%,var(--ink))}
 .xp-route b{display:block;color:var(--ink);font-weight:700;font-size:13.5px}
+.xp-route .dur{display:block;font-size:11.5px;font-weight:700;color:var(--mute);margin:1px 0 2px}
 .xp-head .hubm{flex:none;display:grid;place-items:center;width:56px;height:56px;box-shadow:0 0 0 6px rgba(47,111,222,.25);border-radius:50%;background:var(--amber);color:#1f2933;font-weight:800;font-size:14px;border:4px solid var(--bg)}
 .xp-row{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:16px 18px;border-radius:18px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 20%,var(--line));transition:transform .25s,border-color .25s,background .25s;animation:fade .6s ease-out both}
 .xp-row:nth-child(3){animation-delay:.1s}.xp-row:nth-child(4){animation-delay:.2s}.xp-row:nth-child(5){animation-delay:.3s}.xp-row:nth-child(6){animation-delay:.4s}.xp-row:nth-child(7){animation-delay:.5s}
@@ -299,33 +300,45 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
  .tl .tags span{font-size:12.5px}
  .tl li:hover .card{transform:none}
 }
-.kebab{display:none}
+.burger{display:none}
 nav b small{display:none}
 @media(max-width:900px){
- nav .wrap{position:relative;justify-content:flex-start;padding:10px 14px;gap:12px}
+ nav .wrap{position:relative;justify-content:flex-start;padding:10px 16px;gap:12px}
  nav b{display:flex;flex-direction:column;font-size:17px;line-height:1.15;letter-spacing:-.01em}
  nav b small{display:block;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.02em}
- .kebab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:42px;height:42px;flex:none;border:0;border-radius:50%;background:var(--tint);cursor:pointer;padding:0;transition:background .2s,transform .2s}
- .kebab span{display:block;width:5px;height:5px;border-radius:50%;background:var(--blue);transition:transform .25s}
- .kebab:active{transform:scale(.94)}
- .kebab[aria-expanded="true"]{background:var(--blue)}
- .kebab[aria-expanded="true"] span{background:light-dark(#fff,#0e1116)}
- nav .scroll{display:block;position:absolute;left:12px;right:12px;top:calc(100% + 8px);background:var(--bg);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 48px -20px rgba(15,23,42,.45);padding:8px;z-index:10;opacity:0;transform:translateY(-8px);pointer-events:none;visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s .2s}
- nav.open .scroll{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .2s,transform .2s}
- nav ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .burger{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;width:44px;height:44px;flex:none;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);cursor:pointer;padding:0;transition:background .2s,border-color .2s}
+ .burger:hover{background:var(--tint)}
+ .burger:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+ .burger span,.burger span::before,.burger span::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
+ .burger span{position:relative;transition:background .15s .1s}
+ .burger span::before,.burger span::after{content:"";position:absolute;left:0;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+ .burger span::before{transform:translateY(-6px)}
+ .burger span::after{transform:translateY(6px)}
+ nav.open .burger span{background:transparent;transition-delay:0s}
+ nav.open .burger span::before{transform:rotate(45deg)}
+ nav.open .burger span::after{transform:rotate(-45deg)}
+ nav .scroll{display:block;position:absolute;left:0;right:0;top:100%;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 20px 32px -20px rgba(15,23,42,.4);padding:4px 20px 12px;z-index:10;opacity:0;transform:translateY(-10px);pointer-events:none;visibility:hidden;transition:opacity .25s,transform .3s cubic-bezier(.4,0,.2,1),visibility 0s .3s}
+ nav.open .scroll{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .25s,transform .3s cubic-bezier(.4,0,.2,1)}
+ nav ul{display:flex;flex-direction:column}
  nav ul::before{display:none}
- nav a{min-height:48px;padding:0 14px;font-size:15.5px;border-radius:14px;background:var(--panel);justify-content:flex-start}
- nav a::before{display:block;width:8px;height:8px;border:0;background:var(--blue);flex:none}
- nav a:hover,nav a:focus-visible{background:var(--tint);color:var(--blue)}
- nav a:hover::before,nav a:focus-visible::before{transform:none}
+ nav li{opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .25s}
+ nav.open li{opacity:1;transform:none}
+ nav.open li:nth-child(2){transition-delay:.03s}nav.open li:nth-child(3){transition-delay:.06s}nav.open li:nth-child(4){transition-delay:.09s}nav.open li:nth-child(5){transition-delay:.12s}nav.open li:nth-child(6){transition-delay:.15s}
+ nav li+li{border-top:1px solid var(--line)}
+ nav a{justify-content:space-between;min-height:52px;padding:0 4px;font-size:17px;border-radius:0;background:transparent}
+ nav a::before{display:none}
+ nav a::after{content:"";width:8px;height:8px;margin-right:6px;border-top:2px solid var(--mute);border-right:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s,border-color .2s}
+ nav a:hover,nav a:focus-visible{color:var(--blue)}
+ nav a:hover::after,nav a:focus-visible::after{border-color:var(--blue);transform:translateX(3px) rotate(45deg)}
 }
+@media(max-width:900px) and (prefers-reduced-motion:reduce){nav .scroll,nav li,.burger span,.burger span::before,.burger span::after{transition:none!important}}
 </style>
 </head>
 <body>
 
 <nav aria-label="Sections"><div class="wrap">
- <button class="kebab" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlist"><span></span><span></span><span></span></button>
  <b>Sachin Zambre<small>MES · .NET backend</small></b>
+ <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlist"><span></span></button>
  <div class="scroll" id="navlist"><ul>
   <li><a href="#mes">MES</a></li>
   <li><a href="#projects">Projects</a></li>
@@ -383,9 +396,9 @@ nav b small{display:none}
    </div>
    <div class="xp-route"><h3>My route to MES</h3><ol>
     <li style="--c:var(--mute)"><em>May 2022</em><b>MCA</b>Shivaji University</li>
-    <li style="--c:var(--blue)"><em>Aug 2022</em><b>Kale Logistics</b>APIs, SQL tuning</li>
-    <li style="--c:var(--amber)"><em>Jun 2023</em><b>Kneo Automation</b>MES, PLC, SPC</li>
-    <li class="now" style="--c:var(--green)"><em>Mar 2026</em><b>Capgemini</b>Enterprise MES</li>
+    <li style="--c:var(--blue)"><em>Aug 2022</em><span class="dur">10 mos</span><b>Kale Logistics</b>APIs, SQL tuning</li>
+    <li style="--c:var(--amber)"><em>Jun 2023</em><span class="dur">2 yrs 10 mos</span><b>Kneo Automation</b>MES, PLC, SPC</li>
+    <li class="now" style="--c:var(--green)"><em>Mar 2026</em><span class="dur" data-from="2026-03">10 mos</span><b>Capgemini</b>Enterprise MES</li>
    </ol></div>
    <div class="xp-row" style="--c:var(--amber)"><i></i><div><h3>Shop floor and PLC</h3><div class="xp-chips"><span>Modbus TCP/IP</span><span>S7.Net</span><span>OPC Server</span><span>PLC integration</span></div><small>Used in <b>Golde MES</b> · <b>Jayshree MES</b></small></div></div>
    <div class="xp-row" style="--c:var(--red)"><i></i><div><h3>Backend .NET</h3><div class="xp-chips"><span>C#</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework</span></div><small>Used at <b>Kneo Automation</b> · <b>Capgemini</b></small></div></div>
@@ -600,21 +613,21 @@ nav b small{display:none}
  <p class="lede">From logistics software to the factory floor: each move took me closer to MES.</p>
  <ol class="tl">
   <li style="--c:var(--green)"><div class="card">
-   <div class="when">March 2026 to now <span class="now">Now</span></div>
+   <div class="when">March 2026 to now · <span data-from="2026-03">10 mos</span> <span class="now">Now</span></div>
    <h3>Consultant (B2)</h3>
    <div class="co">Capgemini · Pune</div>
    <p>MES development team on the Hydra project for TE Connectivity. I work with the client to fix issues in their MES, develop new features from their requirements, and raise deployment requests for each release.</p>
    <div class="tags"><span>Enterprise MES</span><span>Client interaction</span><span>Oracle</span><span>.NET</span></div>
   </div></li>
   <li style="--c:var(--amber)"><div class="card">
-   <div class="when">June 2023 to March 2026</div>
+   <div class="when">June 2023 to March 2026 · 2 yrs 10 mos</div>
    <h3>Backend Developer</h3>
    <div class="co">Kneo Automation Pvt Ltd · Pune</div>
    <p>Backend development for industrial automation projects with C# and .NET Core. Built MES production workflows, real-time shop-floor tracking and PLC integration, and brought SPC into quality workflows. Designed and tuned SQL Server databases and stored procedures, and deployed with Docker, Nginx and IIS.</p>
    <div class="tags"><span>MES</span><span>PLC integration</span><span>SPC</span><span>SQL Server</span><span>Docker</span></div>
   </div></li>
   <li style="--c:var(--blue)"><div class="card">
-   <div class="when">August 2022 to May 2023</div>
+   <div class="when">August 2022 to May 2023 · 10 mos</div>
    <h3>Programmer Analyst</h3>
    <div class="co">Kale Logistics Solutions · Kolhapur</div>
    <p>Front-end interfaces and backend APIs for logistics applications. Improved performance by reworking database structures and tuning SQL queries, helped deliver a SaaS quality control platform with real-time tracking and analytics, and worked with clients to turn their needs into software.</p>
@@ -669,6 +682,7 @@ nav b small{display:none}
  const words=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
  document.querySelectorAll('[data-yrs]').forEach(el=>el.textContent=yrs);
  document.querySelectorAll('[data-yrs-w]').forEach(el=>el.textContent=words[yrs]||yrs);
+ document.querySelectorAll('[data-from]').forEach(el=>{const [fy,fm]=el.dataset.from.split('-').map(Number);const t=(now.getFullYear()-fy)*12+now.getMonth()+1-fm+1;if(t<1)return;const y=Math.floor(t/12),m=t%12;el.textContent=[y?y+(y>1?' yrs':' yr'):'',m?m+(m>1?' mos':' mo'):''].filter(Boolean).join(' ');});
  const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  document.getElementById('lines').innerHTML=lines.map(([n,s,c,items])=>
   `<div class="sline" style="--c:${c}"><h3>${esc(n)}<small>${esc(s)}</small></h3><div class="stops">${items.map(i=>`<span>${esc(i)}</span>`).join('')}</div></div>`).join('');
@@ -699,12 +713,13 @@ const f=()=>s.setAttribute('viewBox',m.matches?'0 0 340 520':'0 0 560 380');f();
 m.addEventListener?m.addEventListener('change',f):m.addListener(f);})();
 </script>
 <script>
-(()=>{const n=document.querySelector('nav'),k=n.querySelector('.kebab');
+(()=>{const n=document.querySelector('nav'),k=n.querySelector('.burger');
 const set=o=>{n.classList.toggle('open',o);k.setAttribute('aria-expanded',o);k.setAttribute('aria-label',o?'Close menu':'Open menu')};
 k.addEventListener('click',e=>{e.stopPropagation();set(!n.classList.contains('open'))});
 n.querySelectorAll('.scroll a').forEach(a=>a.addEventListener('click',()=>set(false)));
 document.addEventListener('click',e=>{if(!n.contains(e.target))set(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});})();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&n.classList.contains('open')){set(false);k.focus()}});
+const w=matchMedia('(max-width:900px)');const c=()=>{if(!w.matches)set(false)};w.addEventListener?w.addEventListener('change',c):w.addListener(c);})();
 </script>
 <script>
 (()=>{if('scrollRestoration' in history)history.scrollRestoration='manual';
