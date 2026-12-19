@@ -152,6 +152,43 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
  .xcard[data-k=mes] b{font-size:24px;font-weight:800}
  .xcard[data-k=mes] span{font-size:13px;color:#fff}
 }
+/* MES communication flow */
+.cflow{margin-top:44px;padding:26px;border-radius:24px;border:1px solid var(--line);background:var(--panel)}
+.cflow h3{font-size:24px;color:var(--ink)}
+.cflow .cf-lede{margin:6px 0 0;color:var(--mute);font-size:16px;max-width:62ch}
+.cf-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.cf-tab{font:inherit;text-align:left;font-size:15px;font-weight:700;padding:10px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.cf-tab small{display:block;font-size:12.5px;font-weight:600;color:var(--mute)}
+.cf-tab:hover{border-color:var(--blue)}
+.cf-tab[aria-selected=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.cf-tab[aria-selected=true] small{color:rgba(255,255,255,.85)}
+.cf-tab:focus-visible,.cf-panel:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.cf-panel{border-radius:16px}
+.cf-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:34px}
+.cf-steps li{position:relative;display:flex;flex-direction:column;gap:7px;padding:16px;border-radius:16px;background:var(--bg);border:1.5px solid var(--line);transition:border-color .3s,box-shadow .3s,transform .3s}
+.cf-steps li.on{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent);transform:translateY(-2px)}
+.cf-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cf-n{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:800;color:var(--blue);background:var(--tint);border:1.5px solid var(--blue);transition:background .3s,color .3s}
+.cf-steps li.on .cf-n{background:var(--blue);color:var(--bg)}
+.cf-via{font-size:12px;font-weight:700;line-height:1.3;padding:3px 9px;border-radius:999px;background:var(--tint);color:light-dark(#1e3a8a,#c9d7ff);border:1px solid color-mix(in srgb,var(--blue) 30%,transparent)}
+.cf-steps b{font-size:16px;line-height:1.25;color:var(--ink)}
+.cf-steps p{margin:0;font-size:14px;line-height:1.45;color:var(--mute)}
+.cf-arrow{position:absolute;left:-31px;top:50%;width:28px;height:2px;background:var(--blue);opacity:.75}
+.cf-arrow::after{content:"";position:absolute;right:-2px;top:-5px;border-style:solid;border-width:6px 0 6px 8px;border-color:transparent transparent transparent var(--blue)}
+.cf-arrow i{position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber);opacity:0}
+.cf-steps li.on .cf-arrow i{animation:cfx .9s ease-in-out}
+@keyframes cfx{0%{left:-4px;opacity:1}100%{left:22px;opacity:0}}
+@keyframes cfy{0%{top:-4px;opacity:1}100%{top:18px;opacity:0}}
+.cf-note{margin:16px 0 0;font-size:13px;color:var(--mute)}
+@media(max-width:1000px){
+ .cf-steps{grid-template-columns:minmax(0,1fr);gap:30px}
+ .cf-arrow{left:30px;top:-28px;width:2px;height:24px}
+ .cf-arrow::after{right:auto;left:-5px;top:auto;bottom:-2px;border-width:8px 6px 0 6px;border-color:var(--blue) transparent transparent transparent}
+ .cf-arrow i{left:-4px;top:-4px}
+ .cf-steps li.on .cf-arrow i{animation-name:cfy}
+}
+@media(max-width:560px){.cflow{padding:16px;margin-top:32px}.cflow h3{font-size:21px}.cf-tab{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){.cf-steps li,.cf-n{transition:none}.cf-steps li.on{transform:none}.cf-arrow i{display:none}}
 /* light 3D for the MES specialist card */
 
 .xp{transform:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(30,58,138,.06),0 40px 80px -40px rgba(30,58,138,.38)}
@@ -538,6 +575,32 @@ nav b small{display:none}
    <div class="tags"><span>Oracle</span><span>.NET</span><span>Client interaction</span></div>
   </div>
  </div>
+ <div class="cflow" id="mes-flow">
+  <h3>How my MES systems communicate</h3>
+  <p class="cf-lede">Two flows from projects I worked on, step by step from the shop floor to the ERP. Each step shows how the data gets there.</p>
+  <div class="cf-tabs" role="tablist" aria-label="MES project">
+   <button class="cf-tab" type="button" role="tab" id="cft-golde" aria-controls="cfp-golde" aria-selected="true">Golde MES<small>8 production zones · 24 machines</small></button>
+   <button class="cf-tab" type="button" role="tab" id="cft-jay" aria-controls="cfp-jay" aria-selected="false" tabindex="-1">Jayshree MES<small>14 production lines · 19 machines</small></button>
+  </div>
+  <div class="cf-panel" role="tabpanel" id="cfp-golde" aria-labelledby="cft-golde" tabindex="0">
+  <ol class="cf-steps">
+   <li><div class="cf-top"><span class="cf-n" aria-hidden="true">1</span><span class="cf-via">Barcode scan</span></div><b>Trolley scanned</b><p>The trolley barcode is scanned at a station in one of the eight zones, from Warming to Firewall.</p></li>
+   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">2</span><span class="cf-via">Modbus TCP/IP · Siemens S7 · OPC</span></div><b>Machine data read</b><p>MES reads machine status and process parameters from the PLC, with OPC Server for live tags.</p></li>
+   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">3</span><span class="cf-via">C# · ASP.NET Core</span></div><b>Move validated</b><p>MES checks the station sequence, FIFO order and duplicate scans, and raises an alarm when something is wrong.</p></li>
+   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">4</span><span class="cf-via">SQL Server · stored procedures</span></div><b>Data saved</b><p>Each movement and its machine data are stored for end-to-end traceability.</p></li>
+   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">5</span><span class="cf-via">Stored procedures · REST API</span></div><b>Dashboards and ERP</b><p>Zone dashboards update live, and the production plan stays in sync with the ERP.</p></li>
+  </ol>
+  </div>
+  <div class="cf-panel" role="tabpanel" id="cfp-jay" aria-labelledby="cft-jay" tabindex="0" hidden>
+  <ol class="cf-steps">
+   <li><div class="cf-top"><span class="cf-n" aria-hidden="true">1</span><span class="cf-via">REST API</span></div><b>Plan from the ERP</b><p>Production plan data comes in from the ERP.</p></li>
+   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">2</span><span class="cf-via">MES · SQL Server</span></div><b>Line plans built</b><p>MES builds and activates the production plan for each line.</p></li>
+   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">3</span><span class="cf-via">Barcode scan · station logic</span></div><b>Run and validate</b><p>Parts are tracked at every station: right sequence, right station, no duplicate scans, parent and child parts in order.</p></li>
+   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">4</span><span class="cf-via">SQL Server · REST API</span></div><b>Cycle sent back</b><p>Each successful cycle gets a unique cycle number and a transaction log, and its data goes back to the ERP.</p></li>
+   <li><span class="cf-arrow" aria-hidden="true"><i></i></span><div class="cf-top"><span class="cf-n" aria-hidden="true">5</span><span class="cf-via">REST API</span></div><b>Plan complete</b><p>When the plan is complete, QC and other data from every station is sent to the ERP.</p></li>
+  </ol>
+  </div>
+ </div>
 </div></section>
 
 <section id="projects" class="band" style="background:var(--panel)"><div class="wrap">
@@ -742,6 +805,21 @@ const w=matchMedia('(max-width:900px)');const c=()=>{if(!w.matches)set(false)};w
 if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 addEventListener('load',()=>scrollTo(0,0));
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});});})();
+</script>
+<script>
+(()=>{const r=document.querySelector('.cflow');if(!r)return;
+const tabs=[...r.querySelectorAll('[role=tab]')],rm=matchMedia('(prefers-reduced-motion: reduce)'),hv=matchMedia('(hover:hover)');
+let i=0,t=null,hold=false,vis=true;
+const cur=()=>r.querySelector('[role=tabpanel]:not([hidden])');
+const clear=()=>r.querySelectorAll('.cf-steps li').forEach(l=>l.classList.remove('on'));
+const step=()=>{const ls=[...cur().querySelectorAll('li')];clear();ls[i%ls.length].classList.add('on');i++};
+const start=()=>{clearInterval(t);i=0;clear();if(rm.matches)return;step();t=setInterval(()=>{if(!hold&&vis)step()},1800)};
+const sel=b=>{tabs.forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on});start()};
+tabs.forEach((b,n)=>{b.addEventListener('click',()=>sel(b));b.addEventListener('keydown',e=>{const m={ArrowRight:1,ArrowLeft:-1}[e.key];let x=null;if(m)x=tabs[(n+m+tabs.length)%tabs.length];if(e.key==='Home')x=tabs[0];if(e.key==='End')x=tabs[tabs.length-1];if(x){e.preventDefault();x.focus();sel(x)}})});
+r.addEventListener('mouseenter',()=>{if(hv.matches)hold=true});r.addEventListener('mouseleave',()=>hold=false);
+r.addEventListener('focusin',()=>hold=true);r.addEventListener('focusout',()=>hold=false);
+if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting)).observe(r);
+rm.addEventListener?rm.addEventListener('change',start):rm.addListener(start);start();})();
 </script>
 </body>
 </html>
