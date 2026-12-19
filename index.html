@@ -426,7 +426,7 @@ nav b small{display:none}
    <div class="xp-row" style="--c:var(--red)"><i></i><div><h3>Backend .NET</h3><div class="xp-chips"><span>C#</span><span>ASP.NET Core</span><span>Web API</span><span>Entity Framework</span></div><small>Used at <b>Kneo Automation</b> · <b>Capgemini</b></small></div></div>
    <div class="xp-row" style="--c:var(--blue)"><i></i><div><h3>Data</h3><div class="xp-chips"><span>SQL Server</span><span>Oracle</span><span>Stored procedures</span><span>Query tuning</span></div><small>Used in <b>Railways Inspection</b> · <b>Kale Logistics</b></small></div></div>
    <div class="xp-row" style="--c:var(--mute)"><i></i><div><h3>Quality and SPC</h3><div class="xp-chips"><span>SPC</span><span>QDAS</span><span>E-Plan</span></div><small>Used in <b>Railways Inspection</b> · <b>Ballooning</b> · <b>Tata Motors QC</b></small></div></div>
-   <div class="xp-row" style="--c:var(--green)"><i></i><div><h3>Tools and delivery</h3><div class="xp-chips"><span>Docker</span><span>Redis</span><span>RabbitMQ</span><span>Nginx · IIS</span><span>Azure</span></div><small>Used at <b>Kneo Automation</b> · ERP sync and deployments</small></div></div>
+   <div class="xp-row" style="--c:var(--green)"><i></i><div><h3>Tools and delivery</h3><div class="xp-chips"><span>Docker</span><span>Redis</span><span>RabbitMQ</span><span>Nginx · IIS</span><span>Azure</span></div><small>Used at <b>Kneo Automation</b> · deployments</small></div></div>
   </div>
   <div class="scroll" hidden>
   <svg viewBox="0 0 600 440" role="img" aria-label="Metro map of skills: four lines for backend, data, shop floor and tools meet at an MES interchange">
@@ -512,7 +512,7 @@ nav b small{display:none}
    <h3><i style="border-color:var(--amber)"></i>Production zone dashboards</h3>
    <ul>
     <li>Live MES dashboards across zones: warming, priming, curing, encapsulation, bending, sealing, rework and firewall</li>
-    <li>Dashboard data served by stored procedures</li>
+    <li>Dashboards shown through the MES application, which reads the data from SQL Server stored procedures</li>
     <li>Status colours so each trolley's state reads at a glance</li>
    </ul>
    <div class="tags"><span>SQL Server</span><span>Stored procedures</span></div>
@@ -530,13 +530,14 @@ nav b small{display:none}
   </div>
 
   <div class="area">
-   <h3><i style="border-color:var(--green)"></i>ERP integration</h3>
+   <h3><i style="border-color:var(--green)"></i>ERP integration (Jayshree MES)</h3>
    <ul>
-    <li>Production plan sync between ERP and the shop floor</li>
-    <li>Background processing for long-running ERP calls</li>
-    <li>Token-expiry handling and sync error tracking</li>
+    <li>Production plan taken from the ERP, and MES builds the plan for each line</li>
+    <li>Execution tracked and validated on every line</li>
+    <li>Data sent back to the ERP after each successful cycle</li>
+    <li>QC and other data from every station sent to the ERP when the plan completes</li>
    </ul>
-   <div class="tags"><span>REST</span><span>Background jobs</span><span>RabbitMQ</span></div>
+   <div class="tags"><span>REST</span><span>Background jobs</span></div>
   </div>
 
   <div class="area">
@@ -636,7 +637,7 @@ nav b small{display:none}
  <ol class="tl">
   <li style="--c:var(--green)"><div class="card">
    <div class="when">March 2026 to now · <span data-from="2026-03">10 mos</span> <span class="now">Now</span></div>
-   <h3>Consultant (B2)</h3>
+   <h3>Consultant</h3>
    <div class="co">Capgemini · Pune</div>
    <p>MES development team on the Hydra project for TE Connectivity. I work with the client to fix issues in their MES, develop new features from their requirements, and raise deployment requests for each release.</p>
    <div class="tags"><span>Enterprise MES</span><span>Client interaction</span><span>Oracle</span><span>.NET</span></div>
@@ -695,7 +696,8 @@ nav b small{display:none}
   ['Data','Design, tuning, messaging','var(--blue)',['SQL Server','Oracle','Stored procedures','Query optimisation','Database design','Redis','RabbitMQ']],
   ['Shop floor','MES, machines, quality','var(--amber)',['PLC integration','Modbus TCP/IP','EasyModbus','Siemens S7 (S7.Net)','OPC Server','SPC','QDAS','E-Plan','ERP integrations']],
   ['Frontend','For dashboards and apps','var(--black)',['JavaScript','HTML','CSS','Angular','React','jQuery','Bootstrap']],
-  ['Tools','Build and run','var(--green)',['Docker','Nginx','IIS','GitHub','Visual Studio','Postman','Azure (basic)','ChatGPT','Gemini','Bolt']],
+  ['Tools','Build and run','var(--green)',['Docker','Nginx','IIS','GitHub','Visual Studio','Postman','Azure (basic)']],
+  ['AI tools','Assistants','var(--blue)',['ChatGPT','Gemini','Bolt']],
   ['Also','Languages and practice','var(--mute)',['C++','Java','Agile (Scrum)','SDLC','Object-oriented design']]
  ];
  const since=new Date(2022,7,1),now=new Date();
